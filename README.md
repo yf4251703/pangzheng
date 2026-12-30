@@ -2,7 +2,7 @@
 
 **写进报告之前，先看分母里有谁。**
 
-[打开工单演示](https://yf4251703.github.io/pangzheng/)　·　[试算问卷满意度](https://yf4251703.github.io/pangzheng/#survey)　·　[下载离线版](https://github.com/yf4251703/pangzheng/releases/latest/download/pangzheng-offline.zip)　·　[为什么做旁证](docs/story.md)
+[打开工单演示](https://yf4251703.github.io/pangzheng/)　·　[试算问卷满意度](https://yf4251703.github.io/pangzheng/#survey)　·　[下载离线版](https://github.com/yf4251703/pangzheng/releases/latest/download/pangzheng-offline.zip)　·　[为什么做旁证](docs/story.md)　·　[微信联系作者](#联系作者)
 
 旁证帮你核对两类容易写错的百分比。粘贴两列数据，看看慢单在快照里重复出现了几次。输入问卷人数，看看那句“95% 的用户满意”到底能说到哪一步。计算完成后，可以复制一段带分母的表述。
 
@@ -73,6 +73,12 @@ npm test
 - [src/page.html](src/page.html) 与 [src/style.css](src/style.css) 定义页面结构与样式。
 - [scripts/build.mjs](scripts/build.mjs) 将脚本、图标、许可与模拟数据嵌入页面。
 - [tests/core.test.mjs](tests/core.test.mjs) 覆盖示例、错误输入、边界和问卷公式。
+
+## 联系作者
+
+有想核对的业务场景、功能建议或合作想法，欢迎用微信扫码联系我。添加时请备注「旁证」。手机上可以点开[二维码原图](docs/wechat.jpg)，保存后在微信扫一扫中从相册识别。
+
+<a href="docs/wechat.jpg"><img src="docs/wechat.jpg" width="260" alt="旁证作者的微信二维码，添加时请备注旁证"></a>
 
 ## 反馈
 
