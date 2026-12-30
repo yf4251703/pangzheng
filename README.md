@@ -1,8 +1,12 @@
 # 旁证
 
-**把准备发出去的那句话，先拿来试着推翻一次。**
+**把准备发出去的那句话，先拿来试着推翻一次。** 用本机 AI 找出隐含的假设，再用原始表格复算。
 
 [在线试算](https://yf4251703.github.io/pangzheng/)　·　[下载 Windows x64](https://github.com/yf4251703/pangzheng/releases/latest/download/pangzheng-windows-x64.zip)　·　[网页离线包](https://github.com/yf4251703/pangzheng/releases/latest/download/pangzheng-offline.zip)　·　[桌面端源码](desktop/)　·　[微信联系作者](#联系作者)
+
+<a name="demo"></a>**30 秒演示**　“本月新建工单里，一半是慢单。” 这句话能写进月报吗？
+
+https://github.com/user-attachments/assets/c0af84c3-8dc2-4c1b-8bde-485c72791961
 
 > 使用前请阅读 [MITNA-1.2](LICENSE)。NA-1.2 的排除范围也包括在其他场景使用 Claude 或其他 Anthropic 服务的独立用户和开发者。[查看具体范围](#许可)
 
