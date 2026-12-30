@@ -58,19 +58,19 @@
 
 哪些是手里有的数据，哪些是自己加的假设，一眼就能看出来。
 
-## 你可以拿自己的表试试
+## 我把整套旁证放到了 GitHub
 
-我把「旁证」里的工单复算和问卷核对做成了免费的社区版。打开浏览器就能用，也可以下载到本地，断网后双击打开。
+写到这里，我决定把自己每天能用到的那部分也一起放出来。桌面端、本地 AI 推演、资料检索、复盘、导出，还有两张表的计算代码，都在同一个仓库。
 
-工单页可以粘贴 Excel 单元格，也能打开 CSV 或 TSV。只需要稳定的编号和事后确定的分类。建议先去掉姓名、电话等无关信息。只有快照也能算，缺了完整清单，旁证会告诉你哪些结论还下不了。
+我最想留下的是「等有了结果」这个动作。比如我今天认定改流程能减少投诉，就先记下自己的判断。下个月翻出这条记录，补上没改流程的组发生了什么。下次再写类似的结论，旁证可以找回我当初遗漏的那条证据。
 
-计算在浏览器里完成，表格不会由页面上传。社区版用可以复查的公式计算，无需账号、API Key 或大模型。完整桌面版的本机 AI 功能没有包含在这次发布中。
+如果你只有半分钟，可以先打开网页，点「用自己的表复算」，载入模拟表格。也能粘贴 Excel 的两列数据，或打开 CSV、TSV。浏览器本地计算，表格不会由页面上传。请先去掉姓名、电话和工单正文等无关信息。
 
-[直接试一试](https://yf4251703.github.io/pangzheng/) · [GitHub 源码](https://github.com/yf4251703/pangzheng) · [离线下载](https://github.com/yf4251703/pangzheng/releases/latest/download/pangzheng-offline.zip)
+想试本机 AI，可以下载 Windows 包。生成模型需要单独下载约 2.74 GB，安装后可以离线运行。不需要会员、账号或 API 密钥。
 
-从社区版 1.0.1 起，源码按 MITNA-1.2 公开。NA-1.2 的限制也适用于在其他场景使用 Claude 或其他 Anthropic 产品和服务的独立用户及开发者。使用前请先阅读[完整许可](https://github.com/yf4251703/pangzheng/blob/main/LICENSE)。
+[在线试算](https://yf4251703.github.io/pangzheng/) · [全部源码](https://github.com/yf4251703/pangzheng) · [下载与安装](https://github.com/yf4251703/pangzheng/releases/latest) · [微信联系我](https://github.com/yf4251703/pangzheng#联系作者)
 
-最后，我想收集一个比 Star 更有用的东西。
+项目使用 MITNA-1.2 许可公开源码。NA-1.2 附加条款也排除在其他场景使用 Claude 或其他 Anthropic 服务的独立用户和开发者。使用前请阅读[完整许可](https://github.com/yf4251703/pangzheng/blob/main/LICENSE)。
 
 **你在工作里见过哪一个百分比，大家都算对了，最后却吵了半天？**
 

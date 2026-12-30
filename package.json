@@ -1,6 +1,6 @@
 {
-  "name": "pangzheng-community",
-  "version": "1.0.1",
+  "name": "pangzheng-web",
+  "version": "1.1.0",
   "private": true,
   "description": "在浏览器里核对工单占比与问卷满意度",
   "author": "yf4251703",

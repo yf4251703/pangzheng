@@ -1,18 +1,37 @@
-# 旁证 · 社区版
+# 旁证
 
-**写进报告之前，先看分母里有谁。**
+**把准备发出去的那句话，先拿来试着推翻一次。**
 
-[打开工单演示](https://yf4251703.github.io/pangzheng/)　·　[试算问卷满意度](https://yf4251703.github.io/pangzheng/#survey)　·　[下载离线版](https://github.com/yf4251703/pangzheng/releases/latest/download/pangzheng-offline.zip)　·　[为什么做旁证](docs/story.md)　·　[微信联系作者](#联系作者)
+[在线试算](https://yf4251703.github.io/pangzheng/)　·　[下载 Windows x64](https://github.com/yf4251703/pangzheng/releases/latest/download/pangzheng-windows-x64.zip)　·　[网页离线包](https://github.com/yf4251703/pangzheng/releases/latest/download/pangzheng-offline.zip)　·　[桌面端源码](desktop/)　·　[微信联系作者](#联系作者)
 
-旁证帮你核对两类容易写错的百分比。粘贴两列数据，看看慢单在快照里重复出现了几次。输入问卷人数，看看那句“95% 的用户满意”到底能说到哪一步。计算完成后，可以复制一段带分母的表述。
+> 使用前请阅读 [MITNA-1.2](LICENSE)。NA-1.2 的排除范围也包括在其他场景使用 Claude 或其他 Anthropic 服务的独立用户和开发者。[查看具体范围](#许可)
 
-无需注册或安装依赖。页面在浏览器内计算，不上传表格。**当前社区版使用明确的计算规则，不含桌面版的本机 AI。**
+“我们发出 800 份问卷，收到 200 份回复，190 人满意。可以对外说用户满意度是 95% 吗？”
 
-[![9 天 18 行快照中，同一张慢单出现 9 次。去重后占 10%，对照完整清单后占 8.33%。](docs/intro.png)](https://yf4251703.github.io/pangzheng/)
+旁证会把「谁回复了」和「谁没回复」分开。你可以改动对其余 600 人的假设，看结论在哪个位置会翻转。等补访有了结果，把它记在原判断旁边。下一次遇到相似的说法，旁证还能找回这条复盘。
 
-> **许可提醒**　[MITNA-1.2](LICENSE) · 严格禁止 Anthropic / Claude，含独立用户限制。[阅读适用范围和来源](#许可)
+仓库包含旁证的全部应用源码。Windows 桌面端负责本地 AI 推演、资料检索、互动试算和复盘。网页可以直接核对工单与问卷。两种入口都不需要账号、订阅或 API 密钥。
 
-## 先用半分钟试一下
+[![旁证桌面端实际界面，输入一句判断，检查假设并改变条件](docs/desktop.png)](desktop/)
+
+## 在自己的电脑上推演
+
+1. 下载 [Windows x64 压缩包](https://github.com/yf4251703/pangzheng/releases/latest/download/pangzheng-windows-x64.zip)，完整解压，双击「旁证.exe」。先试内置例子，或把上面的问卷问题贴进去。
+2. 如需本机 AI 生成，先关闭旁证，运行「安装本机模型.cmd」并按提示确认。脚本从 Hugging Face 下载约 2.74 GB 的 Qwen3.5-4B 权重，核对 SHA-256 后启用。重新打开旁证即可离线推演。[手动安装与校验](desktop/README.md#本机模型)
+3. 按 Ctrl + Enter 开始。拖动实验里的参数，试试哪些条件会改变结论。初判可单独记录，不会交给模型。修订后可以保存、回看或导出为单文件互动 HTML 和 Markdown。
+
+| 试着放进来的话 | 可以检查什么 |
+| --- | --- |
+| “改完流程，投诉率降了 3 个百分点。” | 同期没有改流程的组也在下降吗？ |
+| “我通知了两个人，他们肯定知道对方会来。” | 谁看见了谁的确认？ |
+| “故事结尾留一个未接来电，读者一定会翻页。” | 分组试读并记录真实选择，比较两版的反应。 |
+| “写一天脚本，以后就省事了。” | 扣除维护时间，还要用多少次才能抵回投入？ |
+
+本机模型可能答错。请核实生成的解释和引用。试算只展示给定条件下的结果，不会替你补齐证据。[使用说明](desktop/使用说明.txt) · [为什么做旁证](docs/story.md)
+
+## 在浏览器里复算一张报表
+
+[![同一张慢单出现了 9 次。去重后占 10%，对照新建清单后占 8.33%。](docs/intro.png)](https://yf4251703.github.io/pangzheng/)
 
 1. 打开[工单复算](https://yf4251703.github.io/pangzheng/)，点击「按出现过的工单」。观察 8 个重复的 X 被划掉。
 2. 点击「按完整新建清单」。F10 和 F11 在两次快照之间就办完了，所以之前一次都没被看见。
@@ -55,15 +74,19 @@
 
 </details>
 
-## 离线与隐私
+## 数据保存在什么地方
 
-下载 [pangzheng-offline.zip](https://github.com/yf4251703/pangzheng/releases/latest/download/pangzheng-offline.zip)，解压并用浏览器打开 `index.html`。也可以直接克隆仓库并双击根目录下的同名文件。两种方式都不需要启动服务器。
+**桌面端**默认使用随附的 8 篇虚构示例。你可以在设置中选择自己的 Markdown 目录或停用接入。笔记和完成的普通推演默认保存在本机 Windows 账户的应用数据目录（%APPDATA%\Pangzheng）。应用通过当前账户保护记录正文，同一账户的使用者仍可能查看。导出文件是明文，分享前请核对原文、摘录和复算摘要。
+
+**网页**在浏览器里计算。下载 [pangzheng-offline.zip](https://github.com/yf4251703/pangzheng/releases/latest/download/pangzheng-offline.zip)，解压并用浏览器打开 `index.html`。也可以直接克隆仓库并双击根目录下的同名文件。两种方式都不需要启动服务器。
 
 页面内嵌了脚本和样式，不使用分析服务，不会主动把输入写入浏览器存储。访问公网页面或点击外部链接会向相应站点发起正常访问。处理敏感材料时，建议使用离线版。复制的文字和打印的 PDF 可能包含你选择的分类名与计数，分享前请检查。
 
 ## 开发与测试
 
-使用 Node.js 20 或更新版本，无需 `npm install`。修改 `src/` 后运行以下命令，重新生成单文件页面并核对产物。
+桌面端以 Windows x64 和 Node.js 24 为目标。[构建与测试指南](desktop/README.md)包括模型准备、无需模型的测试、打包和真实推理。入口在 [desktop/src/desktop](desktop/src/desktop/)，本机模型、召回和存储在 [desktop/src/core](desktop/src/core/)，试算与交互在 [desktop/src/shared](desktop/src/shared/) 和 [desktop/src/frontend](desktop/src/frontend/)。
+
+网页使用 Node.js 20 或更新版本，无需 `npm install`。修改 `src/` 后运行以下命令，重新生成单文件页面并核对产物。
 
 ```sh
 npm run build
@@ -88,7 +111,7 @@ npm test
 
 ## 许可
 
-本项目自社区版 1.0.1 起按 [MITNA-1.2](LICENSE) 公开源码，采用 MIT 基础文本和 **NA-1.2** 附加条款。完整标识为 `LicenseRef-MITNA-1.2`。这不是普通 MIT 许可，也不是 OSI 认可的开源许可。
+旁证自己的代码按 [MITNA-1.2](LICENSE) 公开源码，采用 MIT 基础文本和 **NA-1.2** 附加条款。完整标识为 `LicenseRef-MITNA-1.2`。这不是普通 MIT 许可，也不是 OSI 认可的开源许可。
 
 许可排除 Anthropic 及条款定义的相关方，也排除使用 Claude、Claude Code 或其他 Anthropic 产品或服务的独立用户和开发者，即使该使用与本项目无关。不得借助这些工具读取、分析、修改本项目，或将项目用于 Claude 模型训练。
 
@@ -98,10 +121,10 @@ NA-1.2 来自 Qxw 的 [all_license_na](https://github.com/48ytw4q7zg-sudo/all_li
 
 > This project involves LLM research.
 
-以上为许可第 10 节的声明。旁证完整项目涉及本机大语言模型的研究和验证。这个社区版只使用浏览器内的计算规则，未集成大模型。
+以上为许可第 10 节的声明。桌面端包含本机大语言模型推演和验证，网页使用确定性公式。第三方组件、引擎和权重各自遵循上游许可，详见[组件说明](desktop/README.md#第三方组件)。
 
 ### English
 
-Pangzheng is a Chinese-language, offline-capable tool for checking repeated observations and survey nonresponse. Open `index.html` in a browser. It has no external runtime dependencies and does not upload your tables.
+Pangzheng helps you test a claim before you share it. The [Windows app](desktop/) runs inference, retrieval and interactive checks on your computer. The [browser tools](https://yf4251703.github.io/pangzheng/) check duplicate observations and survey nonresponse without uploading the input. Both are included in this repository.
 
 Source available under [MITNA-1.2](LICENSE) (MIT text with the NA-1.2 addendum). The exclusion extends to independent users and developers who use Claude or other Anthropic products or services, even outside this project. See [NOTICE](NOTICE) for provenance.

@@ -1,0 +1,161 @@
+:root {
+  --bg: #f9f8f3;
+  --paper: #fffefa;
+  --ink: #20312d;
+  --ink2: #344641;
+  --green: #245b4c;
+  --muted: #68746f;
+  --line: #dedfd6;
+  --red: #cc502f;
+  --red-dark: #ad3d22;
+  --focus: #29654f;
+  --sans: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  --serif: 'Noto Serif SC', 'STSong', 'Songti SC', 'SimSun', serif;
+  --mono: Consolas, monospace;
+  color: var(--ink);
+  background: var(--bg);
+  font: 16px/1.9 var(--sans);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 796px;
+  padding: 32px clamp(18px, 5vw, 49px) 55px;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+header,
+.brand,
+button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+header {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding: 0 0 20px;
+}
+.brand {
+  font: 700 23px var(--serif);
+  letter-spacing: 0.06em;
+}
+button {
+  font: 14px/1.5 var(--sans);
+  background: none;
+  cursor: pointer;
+  border: none;
+  justify-content: center;
+  color: var(--green);
+}
+input,
+select {
+  font: inherit;
+  min-width: 0;
+}
+svg {
+  flex-shrink: 0;
+}
+.meta {
+  color: var(--red-dark);
+  font-size: 13px;
+  margin-top: 31px;
+}
+h1,
+h2 {
+  font-family: var(--serif);
+  line-height: 1.5;
+}
+h1 {
+  font-size: clamp(25px, 4.3vw, 35px);
+  margin: 12px 0 22px;
+}
+h2 {
+  font-size: 22px;
+  margin: 32px 0 11px;
+}
+p {
+  margin: 0;
+}
+blockquote,
+.revision,
+.ref {
+  white-space: pre-wrap;
+  background: var(--paper);
+  padding: 16px 20px;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+blockquote {
+  max-height: 390px;
+  overflow: auto;
+  color: #49594f;
+  font-size: 15px;
+  line-height: 1.95;
+}
+mark {
+  background: #f7e2ca;
+  color: var(--ink);
+}
+.ref {
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+.ref small,
+footer {
+  font-size: 12.5px;
+  color: #5d7167;
+}
+footer {
+  margin-top: 44px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.lab {
+  margin-bottom: 14px;
+}
+.on-paper {
+  display: none;
+}
+@media print {
+  :root {
+    font-size: 11pt;
+    background: #fff;
+  }
+  main {
+    padding: 0;
+    max-width: none;
+  }
+  button.print,
+  .lab-reset,
+  .lab-button,
+  .choice-switch {
+    display: none;
+  }
+  .on-paper {
+    display: block !important;
+  }
+  blockquote {
+    max-height: none;
+    overflow: visible;
+  }
+  h2,
+  h1 {
+    break-after: avoid;
+  }
+  .lab,
+  .fork-box,
+  .revision,
+  .ref {
+    break-inside: avoid;
+  }
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

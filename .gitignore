@@ -14,3 +14,23 @@ Thumbs.db
 scratch/
 playwright-report/
 test-results/
+# Desktop build output, local inference assets and private data
+.build/
+*.gguf
+*.onnx
+*.sqlite*
+*.db
+*.key
+*.p12
+*.pfx
+*.pem
+*.dmp
+*.exe
+*.dll
+*.asar
+/desktop/native/*.ico
+/desktop/models/
+/desktop/engine/
+/desktop/runtime/
+__pycache__/
+.venv/

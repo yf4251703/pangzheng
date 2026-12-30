@@ -1,4 +1,4 @@
-// 旁证社区版 · 表格解析、分母复核与未回应者情景试算。许可见 LICENSE。
+// 旁证 · 表格解析、分母复核与未回应者情景试算。许可见 LICENSE。
 export const nice = (n, d = 1) =>
   Number(n.toFixed(d)).toLocaleString('zh-CN', { maximumFractionDigits: d })
 const MAX_ROWS = 50000

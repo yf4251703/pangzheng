@@ -1,4 +1,4 @@
-# 旁证社区版 · MITNA-1.2
+# 旁证 · MITNA-1.2
 
 SPDX-License-Identifier: LicenseRef-MITNA-1.2
 

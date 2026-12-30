@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-P7unm4zfFVa4JzcxsWPlA+6EqZR1aXgd0nI8A8xjBFo='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7OCr2v/wnSq/PUzl04WgMRtmm3NdgRl5sknuLFgARGY='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#f8f7f1">
@@ -1443,6 +1443,13 @@ footer .credits { width: 100%; display: block; padding-top: 6px; line-height: 1.
 #terms pre { max-width: 100%; }
 #terms pre + pre { border-top: 1px solid var(--line); }
 @media print { footer .credits { display: block !important; } }
+
+.desktop-link { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0 4px; }
+.desktop-link b { font-size: 15px; }
+.desktop-link p { font-size: 13px; line-height: 1.75; margin: 4px 0 0; }
+.desktop-link a { white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; font-size: 14px; }
+@media (max-width: 620px) { .desktop-link { flex-direction: column; align-items: start; gap: 8px; } }
+@media print { .desktop-link { display: none !important; } }
 </style>
 </head>
 <body>
@@ -1458,7 +1465,7 @@ footer .credits { width: 100%; display: block; padding-top: 6px; line-height: 1.
   </svg>
   <header class="topbar">
     <div class="wrap mast">
-      <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjYyIiBoZWlnaHQ9IjYyIiBmaWxsPSIjYzk0ZjMwIiByeD0iMTYiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY5ZTkiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNOSAzMlEyMiAxMyAzNyAxN1E1MCAyMCA1NSAzMlE0MiA1MSAyNyA0N1ExNCA0NCA5IDMyWiIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjguNSIvPjxwYXRoIGQ9Im00MyA5LTQgOG0tMTQgMzAtNCA4Ii8+PC9nPjwvc3ZnPgo=" width="37" height="37" alt=""><b>旁证</b><span>社区版</span></div>
+      <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjYyIiBoZWlnaHQ9IjYyIiBmaWxsPSIjYzk0ZjMwIiByeD0iMTYiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY5ZTkiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNOSAzMlEyMiAxMyAzNyAxN1E1MCAyMCA1NSAzMlE0MiA1MSAyNyA0N1ExNCA0NCA5IDMyWiIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjguNSIvPjxwYXRoIGQ9Im00MyA5LTQgOG0tMTQgMzAtNCA4Ii8+PC9nPjwvc3ZnPgo=" width="37" height="37" alt=""><b>旁证</b></div>
       <nav aria-label="切换核对工具">
         <a id="nav-tickets" href="#tickets" aria-current="page"><svg><use href="#i-ticket"/></svg>工单复算</a>
         <a id="nav-survey" href="#survey"><svg><use href="#i-survey"/></svg>问卷核对</a>
@@ -1576,12 +1583,16 @@ footer .credits { width: 100%; display: block; padding-top: 6px; line-height: 1.
       <div class="after"><span><svg><use href="#i-shield"/></svg>只在浏览器中试算，不记录人数。</span><a href="#tickets">回到工单复算<svg><use href="#i-arrow"/></svg></a></div>
     </section>
   </main>
+  <aside class="wrap desktop-link" aria-label="旁证桌面端">
+    <div><b>还有一句话拿不准？</b><p>在 Windows 上用本机 AI 检查假设，查找自己的资料，把判断留到日后复盘。</p></div>
+    <a href="https://github.com/yf4251703/pangzheng/tree/main/desktop" target="_blank" rel="noopener noreferrer">了解桌面端 <svg><use href="#i-up"/></svg></a>
+  </aside>
   <footer class="wrap">
-    <span>旁证 · 社区版 1.0.1 <i></i> 源码公开</span>
+    <span>旁证 · 网页 1.1.0 <i></i> 源码公开</span>
     <div><button class="plain" id="print">打印 / PDF</button><button class="plain" id="license">MITNA-1.2 · 禁用 Claude</button></div>
     <div class="credits"><span>NA-1.2 · <a href="https://github.com/48ytw4q7zg-sudo/all_license_na" target="_blank" rel="noreferrer">Qxw / all_license_na</a> · 基于 <a href="https://github.com/the-shop/mitnc" target="_blank" rel="noreferrer">MITNC-1.0</a> · Copyright (c) 2026 The Shop</span></div>
   </footer>
-  <dialog id="terms"><form method="dialog"><strong>MITNA-1.2 许可</strong><button class="light" autofocus>关闭</button></form><pre>旁证社区版 · Pangzheng Community
+  <dialog id="terms"><form method="dialog"><strong>MITNA-1.2 许可</strong><button class="light" autofocus>关闭</button></form><pre>旁证 · Pangzheng
 Copyright (c) 2026 yf4251703
 SPDX-License-Identifier: LicenseRef-MITNA-1.2
 
@@ -1594,7 +1605,7 @@ Copyright (c) 2026 The Shop
 https://github.com/the-shop/mitnc
 
 This project involves LLM research.
-上述声明按附加条款第 10 节保留。旁证完整项目涉及大语言模型研究与验证。此社区版在浏览器内使用计算规则，不含模型，也不调用大语言模型。
+上述声明按附加条款第 10 节保留。桌面端涉及本机大语言模型研究与验证。网页仅在浏览器内运行计算规则。第三方组件、推理引擎与模型权重各自保留上游许可。
 
 本版本按附有 NA-1.2 条款的 MITNA-1.2 许可公开源码。它不是普通 MIT 许可。排除范围包括 Anthropic、条款定义的关联方和使用 Claude 或其他 Anthropic 产品或服务的独立用户与开发者，包括与本项目无关的使用。请在使用或分发前阅读 LICENSE，保留完整许可、标识、版权与来源信息。此摘要不替代许可原文。
 
@@ -2145,7 +2156,7 @@ model, product, or service.
       <div class="file-state"></div>
     </div>
   </template>
-  <script type="module">// 旁证社区版 · 表格解析、分母复核与未回应者情景试算。许可见 LICENSE。
+  <script type="module">// 旁证 · 表格解析、分母复核与未回应者情景试算。许可见 LICENSE。
 export const nice = (n, d = 1) =>
   Number(n.toFixed(d)).toLocaleString('zh-CN', { maximumFractionDigits: d })
 const MAX_ROWS = 50000
