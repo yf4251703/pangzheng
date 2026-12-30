@@ -1,0 +1,91 @@
+# 旁证 · 社区版
+
+**写进报告之前，先看分母里有谁。**
+
+[打开工单演示](https://yf4251703.github.io/pangzheng/)　·　[试算问卷满意度](https://yf4251703.github.io/pangzheng/#survey)　·　[下载离线版](https://github.com/yf4251703/pangzheng/releases/latest/download/pangzheng-offline.zip)　·　[为什么做旁证](docs/story.md)
+
+旁证帮你核对两类容易写错的百分比。粘贴两列数据，看看慢单在快照里重复出现了几次。输入问卷人数，看看那句“95% 的用户满意”到底能说到哪一步。计算完成后，可以复制一段带分母的表述。
+
+无需注册或安装依赖。页面在浏览器内计算，不上传表格。**当前社区版使用明确的计算规则，不含桌面版的本机 AI。**
+
+[![9 天 18 行快照中，同一张慢单出现 9 次。去重后占 10%，对照完整清单后占 8.33%。](docs/intro.png)](https://yf4251703.github.io/pangzheng/)
+
+## 先用半分钟试一下
+
+1. 打开[工单复算](https://yf4251703.github.io/pangzheng/)，点击「按出现过的工单」。观察 8 个重复的 X 被划掉。
+2. 点击「按完整新建清单」。F10 和 F11 在两次快照之间就办完了，所以之前一次都没被看见。
+3. 点击「用自己的表复算」→「载入模拟表格」。切换目标分类，或替换成自己的数据。
+
+| 你想回答的问题 | 分数 | 结果 |
+| --- | ---: | ---: |
+| 18 行待办记录里有多少行是慢单？ | 9 / 18 | 50% |
+| 去重后，看到过的工单里有多少是慢单？ | 1 / 10 | 10% |
+| 完整的当月新建清单里有多少是慢单？ | 1 / 12 | 8.33% |
+
+**只有快照时，最后一个问题没有答案。** 快照里的对象可以去重，根本没出现的对象无法靠去重找回来。以上为模拟数据，不能据此判断任何团队的实际表现。
+
+### 使用自己的表格
+
+从 Excel 复制带表头的区域，或打开 CSV、TSV。每张表最多 50,000 行数据、4 MiB，建议使用 UTF-8。请先删除姓名、联系方式、工单正文等无关信息。
+
+| 输入 | 最少需要的字段 | 要求 |
+| --- | --- | --- |
+| [待办快照](examples/snapshots.csv) | 编号、固定分类 | 同一编号可以重复出现 |
+| [完整清单](examples/tickets.csv)（选填） | 编号、固定分类 | 每个编号一行，覆盖快照中的全部编号 |
+
+- 统计对象、日期范围和分类标准须一致。举例来说，核对本月新建工单时，快照也应先筛出本月新建的工单。
+- 先按最终结案耗时划分快慢。每天变动的处理状态不适合作固定分类。
+- 请检查自动匹配的列。程序会提示空值、同编号分类冲突、清单编号重复或缺失。编号按文本比对，`001` 与 `1` 视为不同编号。
+- 完整性仍由使用者核实。工具无法判断两张表都漏掉了谁，也无法从差异得出因果结论。
+
+## 另外 600 人满意吗？
+
+在[问卷核对](https://yf4251703.github.io/pangzheng/#survey)里，800 人受邀，200 人回复，190 人满意。回复者满意率是 **95%**。未回复的 600 人态度未知，所以全体受邀者满意率的逻辑范围是 **23.75% 至 98.75%**。
+
+拖动滑杆只会改变假设情景。复制表述时只带走已知事实。该范围假设每人最多作答一次且回答准确，不是抽样置信区间。
+
+<details>
+<summary>展开查看两个界面的实际截图</summary>
+
+![完整清单中的 12 张工单里有 1 张慢单](docs/workorders.png)
+
+![拖动未回应者满意率的假设，观察全体受邀者满意率的变化](docs/survey.png)
+
+</details>
+
+## 离线与隐私
+
+下载 [pangzheng-offline.zip](https://github.com/yf4251703/pangzheng/releases/latest/download/pangzheng-offline.zip)，解压并用浏览器打开 `index.html`。也可以直接克隆仓库并双击根目录下的同名文件。两种方式都不需要启动服务器。
+
+页面内嵌了脚本和样式，不使用分析服务，不会主动把输入写入浏览器存储。访问公网页面或点击外部链接会向相应站点发起正常访问。处理敏感材料时，建议使用离线版。复制的文字和打印的 PDF 可能包含你选择的分类名与计数，分享前请检查。
+
+## 开发与测试
+
+使用 Node.js 20 或更新版本，无需 `npm install`。修改 `src/` 后运行以下命令，重新生成单文件页面并核对产物。
+
+```sh
+npm run build
+npm test
+```
+
+- [src/core.js](src/core.js) 解析表格、复核计数、试算未回应者的影响。
+- [src/ui.js](src/ui.js) 处理界面交互、浏览器文件读取和复制。
+- [src/page.html](src/page.html) 与 [src/style.css](src/style.css) 定义页面结构与样式。
+- [scripts/build.mjs](scripts/build.mjs) 将脚本、图标、许可与模拟数据嵌入页面。
+- [tests/core.test.mjs](tests/core.test.mjs) 覆盖示例、错误输入、边界和问卷公式。
+
+## 反馈
+
+欢迎在 [Issues](https://github.com/yf4251703/pangzheng/issues) 分享一个你遇到的统计问题。请只提供虚构数据、期望结果和复现步骤。不要上传真实报表、内部截图、客户资料或访问凭据。提交修改前请阅读[贡献说明](CONTRIBUTING.md)。
+
+## 许可
+
+本仓库按[旁证社区版许可协议 1.0](LICENSE)公开源码。你可以按许可使用、修改和再分发，包括商业用途。**禁止使用 Claude 或 Claude Code 读取、分析或修改本项目，禁止将本项目用于 Claude 模型训练。** 分发时请保留完整许可和版权声明，修改版请标明已修改。完整条件以 [LICENSE](LICENSE) 为准。
+
+这是一项自定义源码公开许可，不属于 OSI 认可的开源许可。许可约束与技术访问控制是两回事，公开仓库无法保证阻断工具访问。
+
+### English
+
+Pangzheng is a Chinese-language, offline-capable tool for checking repeated observations and survey nonresponse. Open `index.html` in a browser. It has no external runtime dependencies and does not upload your tables.
+
+Source available under the [Pangzheng Community License](LICENSE). Use of Claude or Claude Code to read, analyze or modify this project, and use for Claude model training, are prohibited.

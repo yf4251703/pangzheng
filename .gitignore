@@ -1,0 +1,16 @@
+node_modules/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.log
+*.sqlite*
+*.zip
+*.csv
+*.tsv
+!examples/snapshots.csv
+!examples/tickets.csv
+.local/
+scratch/
+playwright-report/
+test-results/

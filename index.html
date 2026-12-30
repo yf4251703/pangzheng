@@ -1,0 +1,2120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-P7unm4zfFVa4JzcxsWPlA+6EqZR1aXgd0nI8A8xjBFo='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f8f7f1">
+  <title>旁证 · 工单复算与问卷核对</title>
+  <meta name="description" content="50%、10%、8.33%，同一批工单为什么能算出三个比例？用旁证核对重复计数和未回应者。可离线使用。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="旁证 · 慢单到底占 50%，还是 8.33%？">
+  <meta property="og:description" content="用 9 天模拟工单看清三个分母，也可以换上自己的表格。在浏览器内计算，可离线使用。">
+  <meta property="og:url" content="https://yf4251703.github.io/pangzheng/">
+  <meta property="og:image" content="https://yf4251703.github.io/pangzheng/docs/intro.png">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image:alt" content="9 天快照中，同一张慢单 X 出现 9 次。按记录占 50%，按出现过的工单占 10%，按完整清单占 8.33%。">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjYyIiBoZWlnaHQ9IjYyIiBmaWxsPSIjYzk0ZjMwIiByeD0iMTYiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY5ZTkiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNOSAzMlEyMiAxMyAzNyAxN1E1MCAyMCA1NSAzMlE0MiA1MSAyNyA0N1ExNCA0NCA5IDMyWiIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjguNSIvPjxwYXRoIGQ9Im00MyA5LTQgOG0tMTQgMzAtNCA4Ii8+PC9nPjwvc3ZnPgo=">
+  <style>:root {
+  --bg: #f8f7f1;
+  --paper: #fffefa;
+  --ink: #1c352e;
+  --muted: #5d7169;
+  --line: #dcded3;
+  --leaf: #195846;
+  --dark: #134937;
+  --sage: #e4eee6;
+  --clay: #bf482a;
+  --red: #ce5031;
+  --serif: 'Songti SC', 'Noto Serif CJK SC', STSong, SimSun, serif;
+  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  color-scheme: light;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.7 'PingFang SC',
+    'Microsoft YaHei',
+    'Noto Sans CJK SC',
+    sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body,
+h1,
+h2,
+h3,
+p,
+form,
+pre {
+  margin: 0;
+}
+body {
+  min-height: 100vh;
+}
+a,
+button {
+  color: var(--leaf);
+  text-decoration: none;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+}
+button,
+summary,
+.picker {
+  cursor: pointer;
+}
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+button,
+a,
+.picker {
+  transition:
+    background 0.15s,
+    color 0.15s,
+    box-shadow 0.15s;
+}
+button,
+a,
+.picker,
+.brand,
+h3,
+.after span,
+summary,
+.file-heading,
+.diagram-title,
+.legend,
+.brand,
+.mast,
+.links,
+.after,
+footer,
+footer div,
+.intro,
+.setup,
+.operations,
+.conclusion,
+dialog form,
+.pop-key {
+  display: flex;
+  align-items: center;
+}
+button,
+a,
+.picker,
+.after span {
+  gap: 8px;
+}
+button,
+a,
+.picker {
+  justify-content: center;
+}
+:focus-visible,
+.picker:focus-within {
+  outline: 3px solid #c45b36;
+  outline-offset: 4px;
+}
+svg {
+  height: 18px;
+  width: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.symbols {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.wrap {
+  width: min(1110px, 91%);
+  margin-inline: auto;
+}
+.topbar {
+  border-bottom: 1px solid var(--line);
+  background: #fcfbf6;
+}
+.mast {
+  min-height: 78px;
+  justify-content: space-between;
+  gap: 18px;
+}
+.brand {
+  gap: 11px;
+  white-space: nowrap;
+}
+.brand b {
+  font: 700 27px/1 var(--serif);
+  letter-spacing: 0.08em;
+}
+.brand span {
+  padding: 1px 7px;
+  border: 1px solid #d5d9cd;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  border-radius: 5px;
+}
+nav {
+  display: flex;
+  gap: 4px;
+  background: #eeeee6;
+  border-radius: 10px;
+  padding: 4px;
+}
+nav a {
+  padding: 7px 18px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+nav a[aria-current] {
+  box-shadow:
+    0 1px 4px #244b3615,
+    0 0 0 1px #3446360c;
+  background: var(--paper);
+  color: var(--leaf);
+}
+nav a:hover,
+.links a:hover,
+.plain:hover,
+.after a:hover {
+  color: var(--clay);
+}
+.links {
+  gap: 21px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.links a {
+  gap: 5px;
+}
+.links svg {
+  width: 16px;
+  height: 16px;
+}
+.links a:first-child svg {
+  width: 14px;
+  height: 14px;
+}
+.primary,
+.light,
+.download {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.4;
+  border-radius: 9px;
+  padding: 12px 17px;
+  white-space: nowrap;
+}
+.primary {
+  background: var(--leaf);
+  color: white;
+  border: 1px solid var(--leaf);
+}
+.primary:hover {
+  background: var(--dark);
+  box-shadow: 0 3px 12px #19402d1b;
+}
+.light,
+.download {
+  color: var(--leaf);
+  border: 1px solid #c8d2c6;
+  background: var(--paper);
+}
+.light:hover,
+.download:hover {
+  background: #f0f4ed;
+  border-color: #a3b9aa;
+}
+.download {
+  padding: 8px 13px;
+}
+.plain {
+  font-size: 14px;
+  color: var(--muted);
+}
+.intro {
+  padding: 45px 0 28px;
+  justify-content: space-between;
+  gap: 22px;
+  align-items: end;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--clay);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+.eyebrow span {
+  font: 700 15px var(--mono);
+  letter-spacing: 0.035em;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.eyebrow span:after {
+  content: '';
+  width: 26px;
+  height: 1px;
+  background: var(--clay);
+}
+h1 {
+  font: 700 clamp(30px, 3.35vw, 46px)/1.32 var(--serif);
+  letter-spacing: 0.02em;
+  margin: 9px 0 10px;
+  text-wrap: balance;
+}
+.intro p {
+  font-size: 16px;
+  color: var(--muted);
+}
+.intro .primary,
+.intro .light {
+  margin-bottom: 3px;
+  flex: none;
+}
+.sheet,
+#data-tools {
+  background: var(--paper);
+  border: 1px solid #d7dccf;
+  border-radius: 18px;
+  box-shadow:
+    0 4px 16px #27433705,
+    0 1px 1px #254c3e06;
+}
+.sheet {
+  overflow: hidden;
+}
+.experiment,
+.survey-layout {
+  display: grid;
+  grid-template-columns: 1.85fr 1fr;
+}
+.diagram,
+.choices,
+.form-set,
+.range-set {
+  min-width: 0;
+  padding: 32px clamp(23px, 3.05vw, 42px);
+}
+.diagram {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.diagram-title {
+  gap: 12px;
+}
+h2 {
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+.example {
+  font-size: 12px;
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: #f1f0e8;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+.legend {
+  margin-left: auto;
+  gap: 13px;
+}
+.legend,
+.pop-key {
+  font-size: 13px;
+  color: var(--muted);
+}
+.legend span,
+.pop-key span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend span:before,
+.pop-key span:before {
+  content: '';
+  height: 10px;
+  width: 10px;
+  border-radius: 3px;
+  background: #a9c9b7;
+}
+.legend span:last-child:before {
+  background: var(--red);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: clamp(5px, 0.74vw, 12px);
+  margin: 22px 0 16px;
+}
+.day {
+  display: grid;
+  gap: 9px;
+  text-align: center;
+  min-width: 0;
+}
+.day small {
+  color: var(--muted);
+  font: 13px var(--mono);
+  letter-spacing: 0.06em;
+  margin-bottom: 2px;
+}
+.day span,
+.stub {
+  display: grid;
+  place-items: center;
+  background: #dcebe0;
+  color: #275d4b;
+  position: relative;
+  border-radius: 6px;
+  font: bold clamp(13px, 1.3vw, 17px)/1 var(--mono);
+  min-width: 0;
+}
+.day span {
+  height: clamp(40px, 3.9vw, 52px);
+}
+.day span:before,
+.day span:after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  top: calc(50% - 4px);
+  border-radius: 50%;
+  background: var(--paper);
+}
+.day span:before {
+  left: -4px;
+}
+.day span:after {
+  right: -4px;
+}
+.day .slow {
+  background: var(--red);
+  color: white;
+  font-size: 19px;
+  transition:
+    background 0.18s,
+    color 0.18s;
+}
+.dedup .day:not(:first-child) .slow {
+  color: #bb654f;
+  background: linear-gradient(145deg, transparent 48%, #cc765d 49% 51%, transparent 52%), #f8e8df;
+}
+.brace {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--clay);
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 600;
+  margin-inline: 4%;
+  text-align: center;
+}
+.brace:before,
+.brace:after {
+  height: 10px;
+  content: '';
+  flex: 1;
+  border: solid #df967b;
+  border-width: 0 0 1px 1px;
+  border-radius: 0 0 0 5px;
+}
+.brace:after {
+  transform: scaleX(-1);
+}
+.unseen {
+  margin-top: 24px;
+  border-top: 1px dashed #d5dacf;
+  padding-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.stub {
+  min-width: 43px;
+  height: 32px;
+  font-size: 14px;
+  color: #6b7973;
+  border: 1px dashed #bac4b9;
+  background: #f9f9f4;
+}
+#hidden-note {
+  margin-left: 6px;
+}
+.counted .stub {
+  color: var(--leaf);
+  background: #dcebe0;
+  border-color: transparent;
+}
+.choices {
+  background: #f5f5ee;
+  border-left: 1px solid var(--line);
+  display: grid;
+  gap: 11px;
+  padding: 29px 30px;
+  align-content: center;
+}
+.choices-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+.choices-title span {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.choices button {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  display: flex;
+  text-align: left;
+  justify-content: space-between;
+  padding: 12px 18px;
+  gap: 8px;
+  min-height: 78px;
+}
+.choices button:hover {
+  border-color: #8fab94;
+}
+.choices button[aria-pressed='true'] {
+  background: var(--leaf);
+  color: #fff;
+  border-color: var(--leaf);
+  box-shadow: 0 2px 4px #0f4c3920;
+}
+.choices button span {
+  display: grid;
+  gap: 2px;
+}
+.choices strong {
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.choices small {
+  font: 13px/1.45 var(--mono);
+  color: var(--muted);
+}
+.choices b {
+  font:
+    600 clamp(28px, 2.7vw, 37px)/1.2 Georgia,
+    'Times New Roman',
+    serif;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+.choices button[aria-pressed='true'] small {
+  color: #d0e6da;
+}
+.conclusion {
+  background: #edf3eb;
+  border-top: 1px solid #d4dfd1;
+  justify-content: space-between;
+  padding: 22px clamp(23px, 3.05vw, 42px);
+  gap: 25px;
+  overflow-wrap: anywhere;
+}
+h3 {
+  color: var(--leaf);
+  font-weight: 600;
+  font-size: 14px;
+}
+.conclusion h3 {
+  gap: 8px;
+}
+.conclusion h3:before {
+  content: '';
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  background: #608672;
+}
+.conclusion p {
+  font-size: 16px;
+  line-height: 1.75;
+  margin-top: 5px;
+  user-select: text;
+}
+.copy {
+  padding: 10px 15px;
+}
+.copy svg,
+.after svg {
+  width: 16px;
+  height: 16px;
+}
+.after {
+  margin: 17px 2px 30px;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.after a {
+  font-weight: 600;
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding: 24px 0 32px;
+  margin-top: 40px;
+  font-size: 13px;
+  color: var(--muted);
+  justify-content: space-between;
+  gap: 12px;
+}
+footer i {
+  display: inline-block;
+  height: 10px;
+  width: 1px;
+  margin: 0 8px;
+  background: #c7cfc1;
+}
+footer div {
+  gap: 24px;
+}
+footer button.plain {
+  font-size: 13px;
+}
+
+#data-tools {
+  scroll-margin-top: 16px;
+  border-radius: 13px;
+}
+summary {
+  padding: 18px 25px;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  list-style: none;
+  color: var(--leaf);
+}
+summary:hover {
+  color: var(--clay);
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary span {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 400;
+  margin-left: 7px;
+}
+summary:after {
+  content: '';
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  margin-left: auto;
+  margin-right: 6px;
+}
+details[open] summary:after {
+  transform: rotate(225deg);
+}
+.workspace {
+  padding: 0 25px 25px;
+}
+.setup {
+  justify-content: space-between;
+  gap: 24px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.setup p {
+  max-width: 690px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.editors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 20px 0;
+}
+.editors > div,
+.columns label {
+  min-width: 0;
+}
+.editor {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #faf9f4;
+  min-height: 100%;
+}
+.file-heading {
+  justify-content: space-between;
+}
+.file-heading h3 {
+  font-size: 16px;
+  color: var(--ink);
+}
+.picker {
+  position: relative;
+  color: var(--leaf);
+  font-weight: 600;
+  font-size: 14px;
+}
+.picker:hover {
+  color: var(--clay);
+}
+.picker input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.hint,
+.file-state {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 9px;
+}
+select,
+input,
+textarea {
+  border: 1px solid #c9d1c4;
+  background: white;
+  border-radius: 7px;
+  padding: 8px 10px;
+  max-width: 100%;
+}
+textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 110px;
+  margin-top: 10px;
+  font: 14px/1.65 var(--mono);
+  display: block;
+  white-space: pre;
+}
+select,
+.columns label,
+.operations {
+  font-size: 14px;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+.columns select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+}
+.operations {
+  justify-content: flex-end;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+#target-label {
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  white-space: nowrap;
+}
+#target {
+  max-width: min(250px, 55vw);
+}
+#table-result {
+  margin: 20px 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+#results {
+  display: flex;
+  justify-content: space-around;
+  padding: 20px 10px;
+}
+#results article {
+  text-align: center;
+  font-size: 14px;
+  display: grid;
+  gap: 7px;
+}
+#results strong,
+.metrics strong {
+  font:
+    bold 32px/1.3 Georgia,
+    serif;
+  color: var(--leaf);
+}
+#results small {
+  font: 13px var(--mono);
+  color: var(--muted);
+}
+.error {
+  background: #fff0e9;
+  border: 1px solid #ebc2b3;
+  border-radius: 8px;
+  margin-top: 16px;
+  padding: 12px 16px;
+  color: #a0341a;
+  font-size: 14px;
+}
+.survey-layout {
+  grid-template-columns: 0.95fr 1.5fr;
+}
+.form-set {
+  background: #f5f5ee;
+  border-right: 1px solid var(--line);
+}
+.form-set h2 {
+  margin-bottom: 20px;
+}
+.form-set label,
+.scenario label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.form-set label {
+  margin-bottom: 14px;
+}
+.form-set input {
+  width: 44%;
+  font: 17px/1.5 var(--mono);
+  color: var(--leaf);
+  font-weight: bold;
+}
+.form-set .hint {
+  margin-top: 20px;
+}
+.range-set {
+  align-self: center;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr;
+  gap: 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.metrics strong {
+  display: block;
+  font-size: clamp(26px, 2.75vw, 36px);
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.metrics > div:first-child strong {
+  color: var(--clay);
+}
+.population {
+  height: 17px;
+  border-radius: 5px;
+  overflow: hidden;
+  margin: 19px 0 10px;
+  display: flex;
+}
+.population i,
+.pop-key span:before {
+  background: var(--leaf);
+}
+.population i:nth-child(2),
+.pop-key span:nth-child(2):before {
+  background: var(--red);
+}
+.population i:nth-child(3),
+.pop-key span:nth-child(3):before {
+  background: repeating-linear-gradient(120deg, #e0e2d7 0 4px, #f4f3eb 4px 8px);
+}
+.pop-key {
+  gap: 15px;
+  line-height: 1.5;
+  flex-wrap: wrap;
+}
+.scenario {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.scenario output,
+.scenario strong {
+  color: var(--leaf);
+  font-weight: 700;
+  font-size: 18px;
+}
+.scenario input {
+  width: 100%;
+  display: block;
+  padding: 0;
+  cursor: pointer;
+  accent-color: var(--leaf);
+  margin: 11px 0 6px;
+}
+.scale {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font: 12px var(--mono);
+}
+.scenario p {
+  margin: 12px 0 0;
+  font-size: 15px;
+}
+dialog {
+  max-width: min(710px, 94vw);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 0;
+  color: var(--ink);
+  background: var(--paper);
+}
+dialog::backdrop {
+  background: #12281f59;
+}
+dialog form {
+  position: sticky;
+  top: 0;
+  justify-content: space-between;
+  background: var(--paper);
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--line);
+}
+dialog pre {
+  padding: 22px 24px;
+  font:
+    14px/1.85 'Microsoft YaHei',
+    sans-serif;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#toast:not(:empty) {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 3px 15px #173e342a;
+  padding: 11px 19px;
+  font-size: 14px;
+  width: max-content;
+  max-width: 90vw;
+}
+@media (max-width: 1000px) {
+  .wrap {
+    width: 94%;
+  }
+  .intro {
+    padding-top: 32px;
+  }
+  .intro p {
+    font-size: 15px;
+  }
+  nav a {
+    padding-inline: 12px;
+  }
+  .experiment {
+    grid-template-columns: 1.6fr 1fr;
+  }
+  .diagram,
+  .form-set,
+  .range-set {
+    padding: 23px 20px;
+  }
+  .choices {
+    padding: 22px 18px;
+  }
+  .choices button {
+    padding: 10px 13px;
+    min-height: 72px;
+  }
+  .choices strong {
+    font-size: 14px;
+  }
+  .day span {
+    font-size: 13px;
+  }
+  .day span:before,
+  .day span:after {
+    width: 5px;
+    height: 5px;
+    top: calc(50% - 2px);
+  }
+  .day span:before {
+    left: -2.5px;
+  }
+  .day span:after {
+    right: -2.5px;
+  }
+  .survey-layout {
+    grid-template-columns: 1fr 1.27fr;
+  }
+  .form-set label {
+    font-size: 14px;
+  }
+  .metrics {
+    grid-template-columns: 1fr 1.6fr;
+  }
+}
+@media (max-width: 795px) {
+  .wrap {
+    width: min(93%, 690px);
+  }
+  .mast {
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px 0 12px;
+  }
+  .brand img {
+    width: 31px;
+    height: 31px;
+  }
+  .brand b {
+    font-size: 23px;
+  }
+  .brand {
+    gap: 8px;
+  }
+  .brand span {
+    font-size: 11px;
+  }
+  .links {
+    gap: 13px;
+    font-size: 13px;
+  }
+  .download {
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+  }
+  nav a {
+    flex: 1;
+    padding: 7px;
+  }
+  .intro {
+    display: block;
+    position: relative;
+    padding: 26px 0 19px;
+  }
+  .intro .primary,
+  .intro .light {
+    position: absolute;
+    right: 0;
+    top: 21px;
+    min-height: 30px;
+    padding: 3px 8px;
+    font-size: 13px;
+    background: transparent;
+    color: var(--leaf);
+    border: 0;
+  }
+  .intro .primary {
+    gap: 5px;
+  }
+  .intro .primary svg {
+    width: 15px;
+  }
+  .intro p {
+    font-size: 14px;
+  }
+  h1 {
+    margin-top: 13px;
+    font-size: clamp(22px, 5.7vw, 32px);
+  }
+  .experiment,
+  .survey-layout,
+  .editors {
+    grid-template-columns: 1fr;
+  }
+  .diagram {
+    padding: 22px;
+  }
+  .grid {
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .day span {
+    font-size: 15px;
+  }
+  .choices {
+    border: 0;
+    border-top: 1px solid var(--line);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    padding: 14px 18px 19px;
+  }
+  .choices-title {
+    grid-column: 1/-1;
+    font-size: 14px;
+    margin-bottom: 0;
+  }
+  .choices button {
+    flex-direction: column-reverse;
+    justify-content: center;
+    text-align: center;
+    gap: 4px;
+    padding: 12px 3px;
+  }
+  .choices small {
+    font-size: 12px;
+  }
+  .choices b {
+    font-size: 29px;
+  }
+  .conclusion {
+    align-items: start;
+    position: relative;
+    display: block;
+    padding: 18px 21px 21px;
+  }
+  .conclusion p {
+    font-size: 15px;
+    margin-top: 11px;
+  }
+  .copy {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    padding: 6px 9px;
+    font-size: 13px;
+    gap: 4px;
+  }
+  .copy svg {
+    height: 14px;
+    width: 14px;
+  }
+  .after {
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 14px 2px 22px;
+  }
+  .form-set {
+    border: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .form-set h2 {
+    margin-bottom: 14px;
+  }
+  .form-set label {
+    margin-bottom: 10px;
+  }
+  .form-set .hint {
+    margin-top: 12px;
+  }
+  .setup {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .setup .light {
+    padding: 8px 12px;
+  }
+  .workspace {
+    padding: 0 16px 16px;
+  }
+  .editors {
+    margin-block: 14px;
+  }
+  summary {
+    padding: 15px 17px;
+    gap: 7px;
+    font-size: 15px;
+  }
+  summary span {
+    display: none;
+  }
+  footer {
+    margin-top: 25px;
+    flex-wrap: wrap;
+    font-size: 12px;
+  }
+  footer div {
+    gap: 14px;
+  }
+  footer button.plain {
+    font-size: 12px;
+  }
+}
+@media (max-width: 510px) {
+  .wrap {
+    width: calc(100% - 32px);
+  }
+  .sheet {
+    border-radius: 14px;
+  }
+  .diagram {
+    padding: 18px 15px;
+  }
+  h2 {
+    font-size: 16px;
+  }
+  .diagram-title {
+    gap: 7px;
+  }
+  .example {
+    font-size: 11px;
+    padding-inline: 5px;
+  }
+  .legend {
+    font-size: 11px;
+    gap: 8px;
+  }
+  .legend span {
+    gap: 4px;
+  }
+  .legend span:before {
+    width: 8px;
+    height: 8px;
+  }
+  .grid {
+    gap: 4px;
+    margin: 15px 0 10px;
+  }
+  .day {
+    gap: 6px;
+  }
+  .day span {
+    font-size: clamp(10px, 3.1vw, 14px);
+    height: 36px;
+    border-radius: 4px;
+  }
+  .day .slow {
+    font-size: 15px;
+  }
+  .day small {
+    font-size: 11px;
+  }
+  .brace {
+    font-size: 12px;
+    gap: 6px;
+    margin: 0 2%;
+  }
+  .unseen {
+    padding-top: 13px;
+    margin-top: 14px;
+    gap: 5px;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .stub {
+    min-width: 35px;
+    font-size: 12px;
+    height: 28px;
+  }
+  .choices {
+    padding: 12px 12px 14px;
+    gap: 7px;
+  }
+  .choices button {
+    border-radius: 8px;
+    padding: 9px 1px;
+  }
+  .choices strong {
+    font-size: clamp(10px, 3vw, 13px);
+  }
+  .choices small {
+    font-size: 11px;
+  }
+  .choices b {
+    font-size: clamp(22px, 6.5vw, 28px);
+  }
+  .conclusion {
+    padding: 16px 15px;
+  }
+  .conclusion h3 {
+    font-size: 13px;
+  }
+  .conclusion p {
+    font-size: 14px;
+    margin-top: 12px;
+  }
+  .after {
+    font-size: 12px;
+  }
+  .after a {
+    margin-left: auto;
+  }
+  .form-set,
+  .range-set {
+    padding: 18px 16px;
+  }
+  .metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .metrics > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  .metrics strong {
+    margin: 0;
+    font-size: 24px;
+  }
+  .pop-key {
+    font-size: 12px;
+    gap: 9px;
+  }
+  .scenario label,
+  .scenario p {
+    font-size: 14px;
+  }
+  #results {
+    flex-direction: column;
+    gap: 8px;
+  }
+  #results article {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr 1fr;
+    text-align: left;
+    align-items: center;
+    font-size: 13px;
+  }
+  #results strong {
+    font-size: 20px;
+  }
+  #results small {
+    font-size: 11px;
+    text-align: right;
+  }
+  .operations {
+    gap: 13px;
+  }
+  #target-label {
+    flex-basis: 100%;
+  }
+  #target {
+    flex: 1;
+  }
+  .editor {
+    padding: 14px;
+  }
+  .editor select {
+    font-size: 14px;
+  }
+  footer {
+    display: grid;
+    justify-content: center;
+    text-align: center;
+  }
+  footer div {
+    justify-content: center;
+  }
+}
+@media (max-width: 365px) {
+  .wrap {
+    width: calc(100% - 22px);
+  }
+  .brand span {
+    display: none;
+  }
+  .diagram-title {
+    gap: 5px;
+  }
+  .choices {
+    gap: 4px;
+    padding-inline: 8px;
+  }
+  .diagram {
+    padding-inline: 10px;
+  }
+  .intro h1 {
+    font-size: 21px;
+  }
+  .choices strong {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+@media print {
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .topbar nav,
+  .links,
+  .after,
+  .copy,
+  .start,
+  .intro button,
+  footer div,
+  #toast,
+  summary,
+  .setup,
+  .editors,
+  .operations,
+  .workspace > .hint,
+  dialog,
+  .error {
+    display: none !important;
+  }
+  .wrap {
+    width: 100%;
+  }
+  .sheet,
+  #data-tools,
+  #table-result,
+  .conclusion {
+    break-inside: avoid;
+  }
+  .mast {
+    min-height: 48px;
+  }
+  .intro {
+    padding: 12px 0;
+  }
+  #data-tools:not([open]) {
+    display: none;
+  }
+  .workspace {
+    padding: 0;
+  }
+  .choices button {
+    box-shadow: none;
+  }
+  .form-set input {
+    appearance: textfield;
+  }
+  footer {
+    padding-bottom: 0;
+    margin-top: 16px;
+  }
+}
+</style>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 10v10"/></symbol>
+    <symbol id="i-survey" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8M8 11h8m-8 4 2 2 4-4"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4ZM15 5v3m0 3v2m0 3v3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 3 6v6c0 5 6 9 9 10 3-1 9-5 9-10V6zM8 12l3 3 5-6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="wrap mast">
+      <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjYyIiBoZWlnaHQ9IjYyIiBmaWxsPSIjYzk0ZjMwIiByeD0iMTYiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY5ZTkiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNOSAzMlEyMiAxMyAzNyAxN1E1MCAyMCA1NSAzMlE0MiA1MSAyNyA0N1ExNCA0NCA5IDMyWiIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjguNSIvPjxwYXRoIGQ9Im00MyA5LTQgOG0tMTQgMzAtNCA4Ii8+PC9nPjwvc3ZnPgo=" width="37" height="37" alt=""><b>旁证</b><span>社区版</span></div>
+      <nav aria-label="切换核对工具">
+        <a id="nav-tickets" href="#tickets" aria-current="page"><svg><use href="#i-ticket"/></svg>工单复算</a>
+        <a id="nav-survey" href="#survey"><svg><use href="#i-survey"/></svg>问卷核对</a>
+      </nav>
+      <div class="links">
+        <a href="https://github.com/yf4251703/pangzheng" target="_blank" rel="noopener noreferrer">GitHub<svg><use href="#i-up"/></svg></a>
+        <a class="download" href="https://github.com/yf4251703/pangzheng/releases/latest/download/pangzheng-offline.zip" rel="noreferrer"><svg><use href="#i-download"/></svg>离线版</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>请在浏览器中启用 JavaScript，以便在本页计算。</noscript>
+    <section id="ticket-view" aria-labelledby="ticket-title">
+      <div class="intro">
+        <div>
+          <div class="eyebrow"><span>01</span>重复计数</div>
+          <h1 id="ticket-title">同一批工单，慢单占了多少？</h1>
+          <p>同一张慢单连续出现了 9 天。换个分母，看看月报该写哪个数字。</p>
+        </div>
+        <a href="#tables" class="primary start"><svg><use href="#i-table"/></svg>用自己的表复算</a>
+      </div>
+      <div class="sheet">
+        <div class="experiment">
+          <div class="diagram">
+            <div class="diagram-title"><h2>每日待办快照</h2><span class="example">模拟数据</span>
+              <div class="legend"><span>快单</span><span>慢单</span></div>
+            </div>
+            <div id="grid" class="grid" aria-label="第 1 天至第 9 天，每天出现一张不同的快单和同一张慢单 X。"></div>
+            <div class="brace"><span id="grid-note"></span></div>
+            <div class="unseen" id="unseen"><span class="stub">F10</span><span class="stub">F11</span><span id="hidden-note">两张快单在两次快照之间办完了，始终没出现在快照里。</span></div>
+          </div>
+          <div class="choices" role="group" aria-label="选择计数方式">
+            <div class="choices-title">切换统计口径 <span>点击比较</span></div>
+            <button type="button" data-mode="0" aria-pressed="true"><span><strong>按快照行数</strong><small>9 / 18 行</small></span><b>50%</b></button>
+            <button type="button" data-mode="1" aria-pressed="false"><span><strong>按出现过的工单</strong><small>1 / 10 张</small></span><b>10%</b></button>
+            <button type="button" data-mode="2" aria-pressed="false"><span><strong>按完整新建清单</strong><small>1 / 12 张</small></span><b>8.33%</b></button>
+          </div>
+        </div>
+        <div class="conclusion">
+          <div><h3>这句话可以写进报告</h3><p id="ticket-wording" aria-live="polite"></p></div>
+          <button class="light copy" data-copy="ticket-wording"><svg><use href="#i-copy"/></svg><span>复制表述</span></button>
+        </div>
+      </div>
+      <div class="after"><span><svg><use href="#i-shield"/></svg>页面在浏览器内计算，不上传表格。</span><a href="#survey">也试试问卷里的 95%<svg><use href="#i-arrow"/></svg></a></div>
+      <details id="data-tools">
+        <summary><svg><use href="#i-table"/></svg>用自己的表复算<span>粘贴 Excel 区域或打开 CSV / TSV</span></summary>
+        <div class="workspace">
+          <div class="setup">
+            <p>保留表头、稳定的编号和固定分类即可。请先去掉姓名、电话等敏感信息。按结案耗时划分快慢，别用每天变化的处理状态。</p>
+            <button type="button" id="load-demo" class="light">载入模拟表格</button>
+          </div>
+          <div class="editors">
+            <div id="snap-editor"></div>
+            <div id="all-editor"></div>
+          </div>
+          <div class="operations">
+            <label id="target-label" hidden>目标分类<select id="target"></select></label>
+            <button type="button" class="primary" id="run">开始复算<svg><use href="#i-arrow"/></svg></button>
+            <button type="button" class="plain" id="clear">清空表格</button>
+          </div>
+          <div id="table-error" class="error" role="alert" hidden></div>
+          <section id="table-result" hidden>
+            <div id="results"></div>
+            <div class="conclusion">
+              <div><h3>复算摘要</h3><p id="table-wording" aria-live="polite"></p></div>
+              <button class="light copy" data-copy="table-wording"><svg><use href="#i-copy"/></svg><span>复制摘要</span></button>
+            </div>
+          </section>
+          <p class="hint">每张表最多 5 万行、4 MiB。两张表的时段和纳入范围必须一致。程序能发现编号冲突，不能替你判断清单是否完整。清空或刷新后需重新导入。</p>
+        </div>
+      </details>
+    </section>
+    <section id="survey-view" aria-labelledby="survey-title" hidden>
+      <div class="intro">
+        <div>
+          <div class="eyebrow"><span>02</span>未回应者</div>
+          <h1 id="survey-title">95% 的满意度，说的是谁？</h1>
+          <p id="survey-intro">发出 800 份问卷，收到 200 份，190 人满意。其余 600 人怎么想？</p>
+        </div>
+        <button type="button" id="reset-survey" class="light">恢复示例</button>
+      </div>
+      <div class="sheet">
+        <div class="survey-layout">
+          <div class="form-set">
+            <h2>填入问卷人数</h2>
+            <label>收到邀请的人数<input type="number" id="invited" min="1" max="1000000000" step="1" value="800" inputmode="numeric"></label>
+            <label>有效回复人数<input type="number" id="replied" min="0" max="1000000000" step="1" value="200" inputmode="numeric"></label>
+            <label>回复中满意的人数<input type="number" id="positive" min="0" max="1000000000" step="1" value="190" inputmode="numeric"></label>
+            <p class="hint">假设每人收到一次邀请，最多回答一次，且回答准确。未回复不代表不满意。</p>
+          </div>
+          <div class="range-set">
+            <div id="survey-error" class="error" role="alert" hidden></div>
+            <div id="survey-stats">
+              <div class="metrics">
+                <div>回复者满意率<strong id="approval"></strong></div>
+                <div>全体受邀者的可能范围<strong id="bounds"></strong></div>
+              </div>
+              <div class="population" role="img" id="population"><i></i><i></i><i></i></div>
+              <div class="pop-key"><span id="yes"></span><span id="no"></span><span id="unknown"></span></div>
+              <div class="scenario" id="scenario">
+                <label for="assume">假设未回应者中有多少人满意？<output id="assume-value" for="assume"></output></label>
+                <input type="range" id="assume" min="0" max="100" step="1" value="50">
+                <div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+                <p>在这个假设下，全体受邀者满意率为 <strong id="estimate"></strong>。</p>
+              </div>
+              <p class="hint" id="bounds-note">上下限对应未回应者全部不满意和全部满意。这是逻辑范围，不是抽样置信区间。</p>
+            </div>
+          </div>
+        </div>
+        <div class="conclusion" id="survey-bottom">
+          <div><h3>这句话可以写进报告</h3><p id="survey-wording" aria-live="polite"></p></div>
+          <button class="light copy" data-copy="survey-wording"><svg><use href="#i-copy"/></svg><span>复制表述</span></button>
+        </div>
+      </div>
+      <div class="after"><span><svg><use href="#i-shield"/></svg>只在浏览器中试算，不记录人数。</span><a href="#tickets">回到工单复算<svg><use href="#i-arrow"/></svg></a></div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>旁证 · 社区版 1.0 <i></i> 源码公开</span>
+    <div><button class="plain" id="print">打印 / PDF</button><button class="plain" id="license">许可 · 禁用 Claude</button></div>
+  </footer>
+  <dialog id="terms"><form method="dialog"><strong>源码公开许可</strong><button class="light" autofocus>关闭</button></form><pre>旁证社区版许可协议 1.0
+Pangzheng Community License 1.0
+Copyright (c) 2026 yf4251703
+
+一、适用范围
+本许可适用于权利人以本许可发布的旁证社区版代码、文档、示例和发行文件（以下合称“本项目”），包括其全部或部分、复制件，以及修改版中源自本项目的部分。第三方材料如有单独的许可声明，适用其各自的许可。本许可不适用于用户自行输入的数据或用户自己撰写的内容。
+
+二、授权
+在遵守以下条件的前提下，权利人允许任何人免费使用、运行、复制、研究、修改、合并、展示及再分发本项目，包括商业用途。分发本项目或其修改版时，须完整保留本版权声明、本许可文本和以下限制，在修改版中注明已作修改，并使接收者能够看到这些条件。不得向他人授予与这些限制相冲突的权限。
+
+三、Claude 使用限制
+1. 不得使用或授权他人使用 Anthropic 的 Claude 系列模型、Claude 服务或 Claude Code 读取、分析或修改本项目的全部或部分。通过 API、编辑器插件、第三方平台、代理、自动化流程或其他间接方式进行上述操作同样受限。
+2. 不得为上述目的向这些系统上传、粘贴、传送或开放本项目内容，包括将其加入供这些系统读取的索引或上下文。
+3. 不得将本项目的全部或部分用于训练或微调任何 Claude 系列模型，或为此目的制作、提供训练数据集。
+4. 仅阅读本许可及相应的限制告知以了解适用条件，不受第 1、2 项限制。第 3 项仍然适用。
+
+四、其他条款
+本许可未授予对本项目名称或标志的背书权。未遵守这些条件的使用行为不在本许可授权范围内。本许可不限制适用法律规定的不可排除的权利，也不改变通过其他有效协议独立取得的权利。
+
+在适用法律允许的范围内，本项目按现状提供，不提供明示或默示担保。权利人及贡献者不对因使用本项目产生的损失承担责任。请自行核对输入、计算范围和输出。
+
+本项目采用自定义源码公开许可，不属于 OSI 认可的开源许可。中文为本许可的正式文本。
+
+English summary (informational only)
+
+Free personal and commercial use, study, copying, modification and redistribution are permitted subject to the Chinese terms above. Retain the copyright notice, complete license and restrictions, identify modified versions, and pass the terms on to recipients.
+
+Do not use Claude, Claude Code or other interfaces to Anthropic's Claude models to read, analyze or modify any part of this project, directly or indirectly. Do not supply project materials to those systems for those purposes, including via retrieval or indexing. Do not use project materials to train or fine-tune Claude or to prepare or supply training datasets for Claude. Reading this notice solely to understand these restrictions is permitted. The training restriction still applies.
+
+This is a custom source-available license. The project is provided as is, to the extent permitted by law.
+</pre></dialog>
+  <div id="toast" role="status"></div>
+  <template id="editor">
+    <div class="editor">
+      <div class="file-heading"><h3></h3><label class="picker"><input type="file" accept=".csv,.tsv,.txt">打开文件</label></div>
+      <p class="hint"></p>
+      <textarea rows="4" spellcheck="false" autocomplete="off" placeholder="编号&#9;结案分类&#10;F01&#9;快单&#10;X&#9;慢单"></textarea>
+      <div class="columns" hidden>
+        <label>编号列<select></select></label>
+        <label>分类列<select></select></label>
+      </div>
+      <div class="file-state"></div>
+    </div>
+  </template>
+  <script type="module">// 旁证社区版 · 表格解析、分母复核与未回应者情景试算。许可见 LICENSE。
+export const nice = (n, d = 1) =>
+  Number(n.toFixed(d)).toLocaleString('zh-CN', { maximumFractionDigits: d })
+const MAX_ROWS = 50000
+export function parseTable(raw) {
+  if (raw.length > 4 * 1024 * 1024 || new TextEncoder().encode(raw).length > 4 * 1024 * 1024)
+    throw Error('表格超过 4 MB，请只保留编号列和分类列。')
+  const text = raw
+    .replace(/^\uFEFF/, '')
+    .trimEnd()
+    .replace(/\r\n?/g, '\n')
+  if (!text) throw Error('请先粘贴带表头的表格，或打开 CSV 文件。')
+  const first = text.split('\n', 1)[0]
+  const sep = first.includes('\t') ? '\t' : first.includes(',') ? ',' : first.includes('，') ? '，' : ';'
+  const table = []
+  let quoted = false,
+    part = '',
+    row = [],
+    cells = 0
+  // Work with strings to preserve leading zeroes and long order numbers. Cells are never evaluated.
+  for (let i = 0; i <= text.length; i++) {
+    const ch = i === text.length ? '\n' : text[i]
+    if (quoted) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') {
+          part += '"'
+          i++
+        } else quoted = false
+      } else part += ch
+    } else if (ch === '"' && !part) quoted = true
+    else if (ch === sep || ch === '\n') {
+      row.push(part.trim())
+      part = ''
+      cells++
+      if (cells > 500000 || row.length > 220) throw Error('表格列太多，请只保留编号列和分类列。')
+      if (ch === '\n') {
+        if (row.some((x) => x)) table.push(row)
+        if (table.length > MAX_ROWS + 1) throw Error('每张表最多 5 万行，请缩小日期范围。')
+        row = []
+      }
+    } else part += ch
+  }
+  if (quoted) throw Error('有一处双引号没有合上。可直接从 Excel 复制单元格再试。')
+  const headers = table.shift() || []
+  if (headers.length < 2) throw Error('请提供至少两列。第一行放列名，下方放编号和固定分类。')
+  if (!table.length) throw Error('只有表头，还需要至少一行数据。')
+  if (table.some((r) => r.length > headers.length))
+    throw Error('有数据行比表头多出几列，请检查分隔符或引号。')
+  const id = Math.max(
+    0,
+    headers.findIndex((h) =>
+      /(?:编号|单号|流水号|工单号|^id$|_id$|标识|订单号|编码|工单id|单据号|活动id|车牌)/i.test(h),
+    ),
+  )
+  let group = headers.findIndex(
+    (h, k) =>
+      k !== id &&
+      /(?:类别|分类|类型|是否|标记|分组|快慢|标签|类目|等级|状态|属性|归类|时长档|^group$|^class$|^type$)/i.test(
+        h,
+      ),
+  )
+  if (group < 0) group = id === 0 ? 1 : 0
+  return {
+    headers: headers.map((h, i) => h.slice(0, 64) || '第 ' + (i + 1) + ' 列'),
+    rows: table,
+    id,
+    group,
+  }
+}
+export function targetValues(t) {
+  const values = Array.from(new Set(t.rows.map((r) => r[t.group]).filter(Boolean)))
+  return values.sort(
+    (a, b) =>
+      Number(/^(慢单|超期|逾期|长活动|超时|是|长|慢|长单|1|true|yes)$/i.test(b)) -
+      Number(/^(慢单|超期|逾期|长活动|超时|是|长|慢|长单|1|true|yes)$/i.test(a)),
+  )
+}
+function groupById(table, master = false) {
+  if (table.group === table.id) throw Error('编号和分类不能选同一列。')
+  const name = master ? '完整清单' : '快照'
+  const classes = new Map()
+  for (const row of table.rows) {
+    const id = row[table.id],
+      group = row[table.group]
+    if (!id || !group) throw Error(name + '里有空编号或空分类。请补全后再试，避免把多行当成同一个对象。')
+    if (classes.has(id) && classes.get(id) !== group)
+      throw Error(name + '里同一个编号有不同分类。请用事后确定的固定分类，例如结案后的总耗时分组。')
+    if (master && classes.has(id)) throw Error('完整清单中有重复编号。清单应当每个对象只列一行。')
+    classes.set(id, group)
+  }
+  return classes
+}
+export function recount(t, target, master) {
+  if (!target) throw Error('请选择要检查的分类。')
+  const snapshot = groupById(t)
+  const whole = master ? groupById(master, true) : snapshot
+  if (master)
+    for (const [id, group] of snapshot) {
+      if (!whole.has(id))
+        throw Error('快照里有编号不在完整清单。请确认时段和纳入范围相同，并检查前导零。')
+      if (whole.get(id) !== group) throw Error('两张表中有同一编号的分类不一致，请统一分类后再试。')
+    }
+  const count = (m) => Array.from(m.values()).filter((v) => v === target).length
+  return {
+    rows: t.rows.length,
+    targetRows: t.rows.filter((r) => r[t.group] === target).length,
+    seen: snapshot.size,
+    targetSeen: count(snapshot),
+    all: whole.size,
+    targetAll: count(whole),
+    complete: !!master,
+  }
+}
+export function describeCount(c) {
+  const share = (a, b) => nice(a) + ' / ' + nice(b) + '（' + percent((100 * a) / b) + '）'
+  return (
+    '目标类别按快照行数占 ' +
+    share(c.targetRows, c.rows) +
+    '，按出现过的唯一编号占 ' +
+    share(c.targetSeen, c.seen) +
+    '。' +
+    (c.complete
+      ? '清单中另有 ' +
+        nice(c.all - c.seen) +
+        ' 个编号从未出现在快照里。按完整清单计，目标类别占 ' +
+        share(c.targetAll, c.all) +
+        '。'
+      : '这张表看不到从未出现的编号，无法单凭它推断全部新增对象中的占比。')
+  )
+}
+export function selection(known, approval, missing) {
+  const lo = (known * approval) / 100,
+    hi = lo + 100 - known
+  return { lo, hi, total: lo + ((100 - known) * missing) / 100 }
+}
+
+// 只在展示时取整。避免把接近 0 或 100 的非极端值写成绝对判断。
+export function percent(value) {
+  if (value === null) return '暂无回复'
+  if (value > 0 && value < 0.005) return '<0.01%'
+  if (value < 100 && value >= 99.995) return '>99.99%'
+  return nice(value, 2) + '%'
+}
+
+export function survey(invited, replies, positive, assumed) {
+  if (
+    ![invited, replies, positive].every((n) => Number.isSafeInteger(n) && n >= 0 && n <= 1e9) ||
+    !invited
+  )
+    throw Error('请输入 0 到 10 亿之间的整数，受邀人数至少为 1。')
+  if (replies > invited) throw Error('有效回复人数不能多于受邀人数。')
+  if (positive > replies) throw Error('满意人数不能多于有效回复人数。')
+  if (!Number.isFinite(assumed) || assumed < 0 || assumed > 100)
+    throw Error('假设比例须在 0% 到 100% 之间。')
+  const approval = replies ? (100 * positive) / replies : null
+  const missing = invited - replies
+  const lo = (100 * positive) / invited
+  const hi = (100 * (positive + missing)) / invited
+  const scenario = selection((100 * replies) / invited, approval ?? 0, assumed)
+  return { approval, missing, lo, hi, total: Math.max(lo, Math.min(hi, scenario.total)) }
+}
+
+const samples = {"snapshots":"编号,结案分类\nF01,快单\nX,慢单\nF02,快单\nX,慢单\nF03,快单\nX,慢单\nF04,快单\nX,慢单\nF05,快单\nX,慢单\nF06,快单\nX,慢单\nF07,快单\nX,慢单\nF08,快单\nX,慢单\nF09,快单\nX,慢单\n","tickets":"编号,结案分类\nX,慢单\nF01,快单\nF02,快单\nF03,快单\nF04,快单\nF05,快单\nF06,快单\nF07,快单\nF08,快单\nF09,快单\nF10,快单\nF11,快单\n"}
+// 此文件由构建脚本和 core.js、两份模拟表拼入同一个 ES 模块。
+const $ = (id) => document.getElementById(id)
+const all = (selector) => [...document.querySelectorAll(selector)]
+const put = (id, text) => {
+  $(id).textContent = text
+}
+const sayError = (id, message = '') => {
+  $(id).hidden = !message
+  put(id, message)
+}
+const demoCount = recount(parseTable(samples.snapshots), '慢单', parseTable(samples.tickets))
+const stages = [
+  ['按快照行数', demoCount.targetRows, demoCount.rows, '行'],
+  ['按出现过的工单', demoCount.targetSeen, demoCount.seen, '张'],
+  ['按完整新建清单', demoCount.targetAll, demoCount.all, '张'],
+]
+
+for (let i = 1; i <= 9; i++) {
+  const day = document.createElement('div')
+  day.className = 'day'
+  const date = document.createElement('small')
+  date.textContent = 'D' + i
+  const fast = document.createElement('span')
+  fast.textContent = 'F0' + i
+  const slow = document.createElement('span')
+  slow.className = 'slow'
+  slow.textContent = 'X'
+  day.append(date, fast, slow)
+  $('grid').append(day)
+}
+
+function showMode(mode) {
+  const [, num, den] = stages[mode]
+  const share = percent((100 * num) / den)
+  $('grid').classList.toggle('dedup', mode !== 0)
+  $('unseen').classList.toggle('counted', mode === 2)
+  put(
+    'grid-note',
+    [
+      '同一张慢单 X，出现了 9 次',
+      '同一编号只计 1 次，划去 8 次重复记录',
+      '慢单 X 只计 1 次，再补上两张快单',
+    ][mode],
+  )
+  put(
+    'hidden-note',
+    mode === 2
+      ? '补入清单中的 F10、F11，共 12 张新建工单。'
+      : '两张快单在两次快照之间办完了，始终没出现在快照里。',
+  )
+  put(
+    'ticket-wording',
+    [
+      '9 天的待办快照共有 18 行记录，慢单占 ' + share + '。这 9 行慢单记录来自同一张工单。',
+      '快照里出现过 10 张不同的工单，其中 1 张是慢单，占 ' + share + '。快照没有覆盖全部新建工单。',
+      '本月共新建 12 张工单。按结案总耗时分类，其中 1 张为慢单，占 ' + share + '。',
+    ][mode],
+  )
+  for (const button of all('[data-mode]')) {
+    button.setAttribute('aria-pressed', String(Number(button.dataset.mode) === mode))
+  }
+}
+all('[data-mode]').forEach((button, i) => {
+  const [label, a, b, unit] = stages[i]
+  button.querySelector('strong').textContent = label
+  button.querySelector('small').textContent = a + ' / ' + b + ' ' + unit
+  button.querySelector('b').textContent = percent((100 * a) / b)
+  button.addEventListener('click', () => showMode(i))
+})
+showMode(0)
+
+function showSurvey() {
+  const [n, r, y, assumption] = ['invited', 'replied', 'positive', 'assume'].map(
+    (id) => $(id).valueAsNumber,
+  )
+  try {
+    const v = survey(n, r, y, assumption)
+    sayError('survey-error')
+    put('survey-title', r ? percent(v.approval) + ' 的满意度，说的是谁？' : '没人回复，能算满意度吗？')
+    const tail = v.missing ? '其余 ' + nice(v.missing) + ' 人怎么想？' : '所有受邀者都回复了。'
+    put(
+      'survey-intro',
+      '发出 ' + nice(n) + ' 份问卷，收到 ' + nice(r) + ' 份，' + nice(y) + ' 人满意。' + tail,
+    )
+    $('survey-bottom').hidden = $('survey-stats').hidden = false
+    put('approval', percent(v.approval))
+    put('bounds', v.missing ? percent(v.lo) + ' – ' + percent(v.hi) : percent(v.lo))
+    put('yes', '满意 ' + nice(y))
+    put('no', '未选满意 ' + nice(r - y))
+    put('unknown', '未回应 ' + nice(v.missing))
+    const counts = [y, r - y, v.missing]
+    all('#population i').forEach((el, i) => {
+      el.style.width = (100 * counts[i]) / n + '%'
+    })
+    $('population').setAttribute(
+      'aria-label',
+      ['yes', 'no', 'unknown'].map((id) => $(id).textContent).join('，'),
+    )
+    $('scenario').hidden = !v.missing
+    put('assume-value', percent(assumption))
+    put('estimate', percent(v.total))
+    put(
+      'bounds-note',
+      v.missing
+        ? '范围两端对应未回应者全部不满意和全部满意。这是逻辑范围，不代表抽样置信区间。'
+        : '全体受邀者都已回复，无需假设未回应者的态度。',
+    )
+    let wording = '共邀请 ' + nice(n) + ' 人，收到 ' + nice(r) + ' 份有效回复'
+    if (!r) wording += '。目前无法判断受邀者的满意度。'
+    else {
+      wording += '，其中 ' + nice(y) + ' 人表示满意，占有效回复的 ' + percent(v.approval) + '。'
+      if (v.missing) wording += '另有 ' + nice(v.missing) + ' 人未回应，态度未知。'
+    }
+    put('survey-wording', wording)
+  } catch (error) {
+    $('survey-bottom').hidden = $('survey-stats').hidden = true
+    put('survey-title', '满意度，说的是谁？')
+    put('survey-intro', '请核对人数，再查看满意度和可能的范围。')
+    sayError('survey-error', error.message)
+  }
+}
+for (const input of all('#survey-view input')) input.addEventListener('input', showSurvey)
+$('reset-survey').addEventListener('click', () => {
+  for (const input of all('#survey-view input')) input.value = input.defaultValue
+  showSurvey()
+})
+showSurvey()
+
+// 文件和粘贴文本只进入当前页面。异步读文件时，清空或改动输入会使旧读取失效。
+function menu(select, labels, selected) {
+  select.replaceChildren(...labels.map((label, i) => new Option(label, String(i))))
+  select.selectedIndex = selected
+}
+function editor(id, heading, note) {
+  const container = $(id)
+  container.append($('editor').content.cloneNode(true))
+  const el = (selector) => container.querySelector(selector)
+  const area = el('textarea')
+  const file = el('input')
+  const selects = [...container.querySelectorAll('select')]
+  const state = el('.file-state')
+  el('h3').textContent = heading
+  el('p').textContent = note
+  area.setAttribute('aria-label', heading + '数据')
+  file.setAttribute('aria-label', heading + '文件')
+  selects[0].setAttribute('aria-label', heading + '编号列')
+  selects[1].setAttribute('aria-label', heading + '分类列')
+  let table
+  let generation = 0
+  let loading = false
+  const reset = () => {
+    generation++
+    loading = false
+    table = undefined
+    el('.columns').hidden = true
+    for (const select of selects) select.replaceChildren()
+    state.textContent = ''
+    file.value = ''
+    invalidate()
+  }
+  area.addEventListener('input', reset)
+  for (const select of selects)
+    select.addEventListener('change', () => {
+      if (!table) return
+      table.id = selects[0].selectedIndex
+      table.group = selects[1].selectedIndex
+      calculate(false)
+    })
+  const parse = () => {
+    if (loading) throw Error('正在读取' + heading + '，请稍候。')
+    if (!area.value.trim()) return
+    if (!table) {
+      try {
+        table = parseTable(area.value)
+      } catch (error) {
+        throw Error(heading + ' · ' + error.message)
+      }
+      el('.columns').hidden = false
+      const labels = table.headers.map((s, i) => i + 1 + ' · ' + s)
+      menu(selects[0], labels, table.id)
+      menu(selects[1], labels, table.group)
+      state.textContent =
+        nice(table.rows.length) + ' 行数据，' + table.headers.length + ' 列。请核对上方列名。'
+    }
+    return table
+  }
+  file.addEventListener('change', async () => {
+    const picked = file.files?.[0]
+    if (!picked) return
+    reset()
+    const token = generation
+    area.value = ''
+    loading = true
+    try {
+      if (picked.size > 4 * 1024 * 1024) throw Error('文件超过 4 MiB，请仅保留编号和固定分类。')
+      const bytes = await picked.arrayBuffer()
+      if (token !== generation) return
+      let content
+      try {
+        content = new TextDecoder('utf-8', { fatal: true }).decode(bytes)
+      } catch {
+        content = new TextDecoder('gb18030', { fatal: true }).decode(bytes)
+      }
+      if (!content.trim()) throw Error('文件没有内容。')
+      area.value = content
+      loading = false
+      parse()
+    } catch (error) {
+      if (token === generation) sayError('table-error', error.message)
+    } finally {
+      if (token === generation) loading = false
+    }
+  })
+  return {
+    parse,
+    fill(text) {
+      reset()
+      area.value = text
+    },
+  }
+}
+const snap = editor('snap-editor', '待办快照', '必填 · 同一编号可以出现多次。')
+const master = editor('all-editor', '完整清单', '选填 · 同一批对象，每个编号一行。')
+function invalidate() {
+  $('table-result').hidden = $('target-label').hidden = true
+  $('target').replaceChildren()
+  $('results').replaceChildren()
+  put('table-wording', '')
+  sayError('table-error')
+}
+function calculate(scroll = false) {
+  const previous = $('target').value
+  invalidate()
+  try {
+    const table = snap.parse()
+    if (!table) throw Error('请先放入带表头的待办快照。')
+    const complete = master.parse()
+    const values = [...new Set([...targetValues(table), ...(complete ? targetValues(complete) : [])])]
+    if (values.length > 250) throw Error('分类超过 250 种，请检查是否选成了编号、日期或描述列。')
+    if (values.some((s) => s.length > 128)) throw Error('分类名超过 128 个字符。请检查分类列。')
+    if (!values.length) throw Error('读不到分类，请核对分类列。')
+    $('target').replaceChildren(...values.map((value) => new Option(value, value)))
+    if (values.includes(previous)) $('target').value = previous
+    else if (values.includes('慢单')) $('target').value = '慢单'
+    $('target-label').hidden = false
+    const data = recount(table, $('target').value, complete)
+    const rows = [
+      ['按快照行数', data.targetRows, data.rows],
+      ['按出现过的编号', data.targetSeen, data.seen],
+    ]
+    if (data.complete) rows.push(['按完整清单', data.targetAll, data.all])
+    for (const [label, part, den] of rows) {
+      const el = document.createElement('article')
+      for (const [tag, txt] of [
+        ['span', label],
+        ['strong', percent((100 * part) / den)],
+        ['small', nice(part) + ' / ' + nice(den)],
+      ]) {
+        const item = document.createElement(tag)
+        item.textContent = txt
+        el.append(item)
+      }
+      $('results').append(el)
+    }
+    put('table-wording', '「' + $('target').value + '」' + describeCount(data).replace(/^目标类别/, ''))
+    $('table-result').hidden = false
+  } catch (error) {
+    sayError('table-error', error.message)
+  }
+  if (scroll)
+    ($('table-result').hidden ? $('table-error') : $('table-result')).scrollIntoView({ block: 'nearest' })
+}
+$('target').addEventListener('change', () => calculate(false))
+$('run').addEventListener('click', () => calculate(true))
+$('load-demo').addEventListener('click', () => {
+  snap.fill(samples.snapshots)
+  master.fill(samples.tickets)
+  calculate(true)
+})
+$('clear').addEventListener('click', () => {
+  snap.fill('')
+  master.fill('')
+  notify('表格与计算结果已清空')
+})
+
+let timer
+function notify(message) {
+  clearTimeout(timer)
+  put('toast', message)
+  timer = setTimeout(() => put('toast', ''), 2700)
+}
+for (const button of all('[data-copy]'))
+  button.addEventListener('click', async () => {
+    const source = $(button.dataset.copy)
+    try {
+      await navigator.clipboard.writeText(source.textContent)
+      notify('已复制到剪贴板')
+    } catch {
+      const range = document.createRange()
+      range.selectNodeContents(source)
+      const active = window.getSelection()
+      active.removeAllRanges()
+      active.addRange(range)
+      let copied = false
+      try {
+        copied = document.execCommand('copy')
+      } catch {}
+      if (copied) active.removeAllRanges()
+      notify(copied ? '已复制到剪贴板' : '文字已选中，请手动复制')
+    }
+  })
+$('license').addEventListener('click', () => $('terms').showModal())
+$('print').addEventListener('click', () => window.print())
+
+function route() {
+  const tab = location.hash === '#survey' ? 'survey' : 'tickets'
+  $('survey-view').hidden = tab !== 'survey'
+  $('ticket-view').hidden = tab === 'survey'
+  $('nav-tickets').removeAttribute('aria-current')
+  $('nav-survey').removeAttribute('aria-current')
+  $('nav-' + tab).setAttribute('aria-current', 'page')
+  if (location.hash === '#tables') {
+    $('data-tools').open = true
+    $('data-tools').scrollIntoView({ block: 'start' })
+  } else window.scrollTo(0, 0)
+}
+$('data-tools').addEventListener('toggle', () => {
+  if (!$('data-tools').open && location.hash === '#tables') history.replaceState(null, '', '#tickets')
+})
+document.querySelector('.start').addEventListener('click', () => {
+  $('data-tools').open = true
+  if (location.hash === '#tables') route()
+})
+window.addEventListener('hashchange', route)
+route()
+</script>
+</body>
+</html>

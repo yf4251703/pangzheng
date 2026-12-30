@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@HASH@@'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f8f7f1">
+  <title>旁证 · 工单复算与问卷核对</title>
+  <meta name="description" content="50%、10%、8.33%，同一批工单为什么能算出三个比例？用旁证核对重复计数和未回应者。可离线使用。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="旁证 · 慢单到底占 50%，还是 8.33%？">
+  <meta property="og:description" content="用 9 天模拟工单看清三个分母，也可以换上自己的表格。在浏览器内计算，可离线使用。">
+  <meta property="og:url" content="https://yf4251703.github.io/pangzheng/">
+  <meta property="og:image" content="https://yf4251703.github.io/pangzheng/docs/intro.png">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image:alt" content="9 天快照中，同一张慢单 X 出现 9 次。按记录占 50%，按出现过的工单占 10%，按完整清单占 8.33%。">
+  <link rel="icon" href="@@ICON@@">
+  <style>@@STYLE@@</style>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 10v10"/></symbol>
+    <symbol id="i-survey" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8M8 11h8m-8 4 2 2 4-4"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4ZM15 5v3m0 3v2m0 3v3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 3 6v6c0 5 6 9 9 10 3-1 9-5 9-10V6zM8 12l3 3 5-6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="wrap mast">
+      <div class="brand"><img src="@@ICON@@" width="37" height="37" alt=""><b>旁证</b><span>社区版</span></div>
+      <nav aria-label="切换核对工具">
+        <a id="nav-tickets" href="#tickets" aria-current="page"><svg><use href="#i-ticket"/></svg>工单复算</a>
+        <a id="nav-survey" href="#survey"><svg><use href="#i-survey"/></svg>问卷核对</a>
+      </nav>
+      <div class="links">
+        <a href="https://github.com/yf4251703/pangzheng" target="_blank" rel="noopener noreferrer">GitHub<svg><use href="#i-up"/></svg></a>
+        <a class="download" href="https://github.com/yf4251703/pangzheng/releases/latest/download/pangzheng-offline.zip" rel="noreferrer"><svg><use href="#i-download"/></svg>离线版</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>请在浏览器中启用 JavaScript，以便在本页计算。</noscript>
+    <section id="ticket-view" aria-labelledby="ticket-title">
+      <div class="intro">
+        <div>
+          <div class="eyebrow"><span>01</span>重复计数</div>
+          <h1 id="ticket-title">同一批工单，慢单占了多少？</h1>
+          <p>同一张慢单连续出现了 9 天。换个分母，看看月报该写哪个数字。</p>
+        </div>
+        <a href="#tables" class="primary start"><svg><use href="#i-table"/></svg>用自己的表复算</a>
+      </div>
+      <div class="sheet">
+        <div class="experiment">
+          <div class="diagram">
+            <div class="diagram-title"><h2>每日待办快照</h2><span class="example">模拟数据</span>
+              <div class="legend"><span>快单</span><span>慢单</span></div>
+            </div>
+            <div id="grid" class="grid" aria-label="第 1 天至第 9 天，每天出现一张不同的快单和同一张慢单 X。"></div>
+            <div class="brace"><span id="grid-note"></span></div>
+            <div class="unseen" id="unseen"><span class="stub">F10</span><span class="stub">F11</span><span id="hidden-note">两张快单在两次快照之间办完了，始终没出现在快照里。</span></div>
+          </div>
+          <div class="choices" role="group" aria-label="选择计数方式">
+            <div class="choices-title">切换统计口径 <span>点击比较</span></div>
+            <button type="button" data-mode="0" aria-pressed="true"><span><strong>按快照行数</strong><small>9 / 18 行</small></span><b>50%</b></button>
+            <button type="button" data-mode="1" aria-pressed="false"><span><strong>按出现过的工单</strong><small>1 / 10 张</small></span><b>10%</b></button>
+            <button type="button" data-mode="2" aria-pressed="false"><span><strong>按完整新建清单</strong><small>1 / 12 张</small></span><b>8.33%</b></button>
+          </div>
+        </div>
+        <div class="conclusion">
+          <div><h3>这句话可以写进报告</h3><p id="ticket-wording" aria-live="polite"></p></div>
+          <button class="light copy" data-copy="ticket-wording"><svg><use href="#i-copy"/></svg><span>复制表述</span></button>
+        </div>
+      </div>
+      <div class="after"><span><svg><use href="#i-shield"/></svg>页面在浏览器内计算，不上传表格。</span><a href="#survey">也试试问卷里的 95%<svg><use href="#i-arrow"/></svg></a></div>
+      <details id="data-tools">
+        <summary><svg><use href="#i-table"/></svg>用自己的表复算<span>粘贴 Excel 区域或打开 CSV / TSV</span></summary>
+        <div class="workspace">
+          <div class="setup">
+            <p>保留表头、稳定的编号和固定分类即可。请先去掉姓名、电话等敏感信息。按结案耗时划分快慢，别用每天变化的处理状态。</p>
+            <button type="button" id="load-demo" class="light">载入模拟表格</button>
+          </div>
+          <div class="editors">
+            <div id="snap-editor"></div>
+            <div id="all-editor"></div>
+          </div>
+          <div class="operations">
+            <label id="target-label" hidden>目标分类<select id="target"></select></label>
+            <button type="button" class="primary" id="run">开始复算<svg><use href="#i-arrow"/></svg></button>
+            <button type="button" class="plain" id="clear">清空表格</button>
+          </div>
+          <div id="table-error" class="error" role="alert" hidden></div>
+          <section id="table-result" hidden>
+            <div id="results"></div>
+            <div class="conclusion">
+              <div><h3>复算摘要</h3><p id="table-wording" aria-live="polite"></p></div>
+              <button class="light copy" data-copy="table-wording"><svg><use href="#i-copy"/></svg><span>复制摘要</span></button>
+            </div>
+          </section>
+          <p class="hint">每张表最多 5 万行、4 MiB。两张表的时段和纳入范围必须一致。程序能发现编号冲突，不能替你判断清单是否完整。清空或刷新后需重新导入。</p>
+        </div>
+      </details>
+    </section>
+    <section id="survey-view" aria-labelledby="survey-title" hidden>
+      <div class="intro">
+        <div>
+          <div class="eyebrow"><span>02</span>未回应者</div>
+          <h1 id="survey-title">95% 的满意度，说的是谁？</h1>
+          <p id="survey-intro">发出 800 份问卷，收到 200 份，190 人满意。其余 600 人怎么想？</p>
+        </div>
+        <button type="button" id="reset-survey" class="light">恢复示例</button>
+      </div>
+      <div class="sheet">
+        <div class="survey-layout">
+          <div class="form-set">
+            <h2>填入问卷人数</h2>
+            <label>收到邀请的人数<input type="number" id="invited" min="1" max="1000000000" step="1" value="800" inputmode="numeric"></label>
+            <label>有效回复人数<input type="number" id="replied" min="0" max="1000000000" step="1" value="200" inputmode="numeric"></label>
+            <label>回复中满意的人数<input type="number" id="positive" min="0" max="1000000000" step="1" value="190" inputmode="numeric"></label>
+            <p class="hint">假设每人收到一次邀请，最多回答一次，且回答准确。未回复不代表不满意。</p>
+          </div>
+          <div class="range-set">
+            <div id="survey-error" class="error" role="alert" hidden></div>
+            <div id="survey-stats">
+              <div class="metrics">
+                <div>回复者满意率<strong id="approval"></strong></div>
+                <div>全体受邀者的可能范围<strong id="bounds"></strong></div>
+              </div>
+              <div class="population" role="img" id="population"><i></i><i></i><i></i></div>
+              <div class="pop-key"><span id="yes"></span><span id="no"></span><span id="unknown"></span></div>
+              <div class="scenario" id="scenario">
+                <label for="assume">假设未回应者中有多少人满意？<output id="assume-value" for="assume"></output></label>
+                <input type="range" id="assume" min="0" max="100" step="1" value="50">
+                <div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+                <p>在这个假设下，全体受邀者满意率为 <strong id="estimate"></strong>。</p>
+              </div>
+              <p class="hint" id="bounds-note">上下限对应未回应者全部不满意和全部满意。这是逻辑范围，不是抽样置信区间。</p>
+            </div>
+          </div>
+        </div>
+        <div class="conclusion" id="survey-bottom">
+          <div><h3>这句话可以写进报告</h3><p id="survey-wording" aria-live="polite"></p></div>
+          <button class="light copy" data-copy="survey-wording"><svg><use href="#i-copy"/></svg><span>复制表述</span></button>
+        </div>
+      </div>
+      <div class="after"><span><svg><use href="#i-shield"/></svg>只在浏览器中试算，不记录人数。</span><a href="#tickets">回到工单复算<svg><use href="#i-arrow"/></svg></a></div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>旁证 · 社区版 1.0 <i></i> 源码公开</span>
+    <div><button class="plain" id="print">打印 / PDF</button><button class="plain" id="license">许可 · 禁用 Claude</button></div>
+  </footer>
+  <dialog id="terms"><form method="dialog"><strong>源码公开许可</strong><button class="light" autofocus>关闭</button></form><pre>@@TERMS@@</pre></dialog>
+  <div id="toast" role="status"></div>
+  <template id="editor">
+    <div class="editor">
+      <div class="file-heading"><h3></h3><label class="picker"><input type="file" accept=".csv,.tsv,.txt">打开文件</label></div>
+      <p class="hint"></p>
+      <textarea rows="4" spellcheck="false" autocomplete="off" placeholder="编号&#9;结案分类&#10;F01&#9;快单&#10;X&#9;慢单"></textarea>
+      <div class="columns" hidden>
+        <label>编号列<select></select></label>
+        <label>分类列<select></select></label>
+      </div>
+      <div class="file-state"></div>
+    </div>
+  </template>
+  <script type="module">@@SCRIPT@@</script>
+</body>
+</html>

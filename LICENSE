@@ -1,0 +1,30 @@
+旁证社区版许可协议 1.0
+Pangzheng Community License 1.0
+Copyright (c) 2026 yf4251703
+
+一、适用范围
+本许可适用于权利人以本许可发布的旁证社区版代码、文档、示例和发行文件（以下合称“本项目”），包括其全部或部分、复制件，以及修改版中源自本项目的部分。第三方材料如有单独的许可声明，适用其各自的许可。本许可不适用于用户自行输入的数据或用户自己撰写的内容。
+
+二、授权
+在遵守以下条件的前提下，权利人允许任何人免费使用、运行、复制、研究、修改、合并、展示及再分发本项目，包括商业用途。分发本项目或其修改版时，须完整保留本版权声明、本许可文本和以下限制，在修改版中注明已作修改，并使接收者能够看到这些条件。不得向他人授予与这些限制相冲突的权限。
+
+三、Claude 使用限制
+1. 不得使用或授权他人使用 Anthropic 的 Claude 系列模型、Claude 服务或 Claude Code 读取、分析或修改本项目的全部或部分。通过 API、编辑器插件、第三方平台、代理、自动化流程或其他间接方式进行上述操作同样受限。
+2. 不得为上述目的向这些系统上传、粘贴、传送或开放本项目内容，包括将其加入供这些系统读取的索引或上下文。
+3. 不得将本项目的全部或部分用于训练或微调任何 Claude 系列模型，或为此目的制作、提供训练数据集。
+4. 仅阅读本许可及相应的限制告知以了解适用条件，不受第 1、2 项限制。第 3 项仍然适用。
+
+四、其他条款
+本许可未授予对本项目名称或标志的背书权。未遵守这些条件的使用行为不在本许可授权范围内。本许可不限制适用法律规定的不可排除的权利，也不改变通过其他有效协议独立取得的权利。
+
+在适用法律允许的范围内，本项目按现状提供，不提供明示或默示担保。权利人及贡献者不对因使用本项目产生的损失承担责任。请自行核对输入、计算范围和输出。
+
+本项目采用自定义源码公开许可，不属于 OSI 认可的开源许可。中文为本许可的正式文本。
+
+English summary (informational only)
+
+Free personal and commercial use, study, copying, modification and redistribution are permitted subject to the Chinese terms above. Retain the copyright notice, complete license and restrictions, identify modified versions, and pass the terms on to recipients.
+
+Do not use Claude, Claude Code or other interfaces to Anthropic's Claude models to read, analyze or modify any part of this project, directly or indirectly. Do not supply project materials to those systems for those purposes, including via retrieval or indexing. Do not use project materials to train or fine-tune Claude or to prepare or supply training datasets for Claude. Reading this notice solely to understand these restrictions is permitted. The training restriction still applies.
+
+This is a custom source-available license. The project is provided as is, to the extent permitted by law.
