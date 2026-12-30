@@ -4,7 +4,7 @@
 
 ## 提交修改
 
-1. 阅读 [LICENSE](LICENSE)。请勿使用 Claude 或 Claude Code 读取、分析或修改本项目，也不得将项目内容用于 Claude 模型训练。
+1. 先阅读 [MITNA-1.2 许可](LICENSE) 与[来源声明](NOTICE)，确认自己符合许可条件。许可排除 Anthropic 及条款定义的相关方，也排除使用 Claude、Claude Code 或其他 Anthropic 产品或服务的独立用户和开发者，即使该使用与本项目无关。不得借助这些工具读取、分析、修改本项目，或将项目用于 Claude 模型训练。
 2. 修改 `src/` 中的源码，并为变化补上可复查的测试。只提交你有权按本项目许可发布的内容。
 3. 使用 Node.js 20 或更高版本，运行 `npm run build` 和 `npm test`。在浏览器里打开根目录的 `index.html`，确认在没有网络的情况下仍可工作。
 4. 提交源码和重新生成的 `index.html`。说明所在场景、计算依据、输入限制和已知局限。

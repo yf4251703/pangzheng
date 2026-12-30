@@ -68,7 +68,7 @@
 
 [直接试一试](https://yf4251703.github.io/pangzheng/) · [GitHub 源码](https://github.com/yf4251703/pangzheng) · [离线下载](https://github.com/yf4251703/pangzheng/releases/latest/download/pangzheng-offline.zip)
 
-源码按自定义许可公开，允许使用和修改，禁止用 Claude 或 Claude Code 读取、分析、修改本项目，也禁止用于 Claude 模型训练。具体条款见仓库的 [LICENSE](https://github.com/yf4251703/pangzheng/blob/main/LICENSE)。
+从社区版 1.0.1 起，源码按 MITNA-1.2 公开。NA-1.2 的限制也适用于在其他场景使用 Claude 或其他 Anthropic 产品和服务的独立用户及开发者。使用前请先阅读[完整许可](https://github.com/yf4251703/pangzheng/blob/main/LICENSE)。
 
 最后，我想收集一个比 Star 更有用的东西。
 

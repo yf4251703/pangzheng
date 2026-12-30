@@ -1,10 +1,10 @@
 {
   "name": "pangzheng-community",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "在浏览器里核对工单占比与问卷满意度",
   "author": "yf4251703",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "LicenseRef-MITNA-1.2",
   "type": "module",
   "engines": { "node": ">=20" },
   "scripts": {

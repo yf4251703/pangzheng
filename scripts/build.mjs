@@ -24,6 +24,7 @@ const insert = (marker, value) => {
 insert('@@HASH@@', cspHash)
 insert('@@ICON@@', 'data:image/svg+xml;base64,' + Buffer.from(read('src/icon.svg')).toString('base64'))
 insert('@@STYLE@@', read('src/style.css'))
+insert('@@NOTICE@@', escape(read('NOTICE')))
 insert('@@TERMS@@', escape(read('LICENSE')))
 insert('@@SCRIPT@@', script)
 if (process.argv.includes('--check')) {

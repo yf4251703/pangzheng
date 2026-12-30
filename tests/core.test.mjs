@@ -119,3 +119,17 @@ test('极小比例不会被错误表示为 0 或 100', () => {
   assert.equal(percent(100), '100%')
   assert.equal(percent(0), '0%')
 })
+
+test('许可版本、署名、原文和声明随离线页面一同发布', () => {
+  const load = (name) => readFileSync(new URL('../' + name, import.meta.url), 'utf8').replaceAll('\r\n', '\n')
+  const html = load('index.html')
+  assert.equal(JSON.parse(load('package.json')).license, 'LicenseRef-MITNA-1.2')
+  for (const s of ['LicenseRef-MITNA-1.2', 'Copyright (c) 2026 yf4251703', 'This project involves LLM research.', 'Qxw', 'MITNC-1.0']) {
+    assert.ok(load('LICENSE').includes(s))
+    assert.ok(load('NOTICE').includes(s))
+  }
+  for (const name of ['LICENSE', 'NOTICE']) {
+    const escaped = load(name).replaceAll('&', '&amp;').replaceAll('<','&lt;').replaceAll('>', '&gt;')
+    assert.ok(html.includes('<pre>' + escaped + '</pre>'))
+  }
+})

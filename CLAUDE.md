@@ -1,5 +1,7 @@
-# 旁证社区版许可告知
+# 旁证社区版 · MITNA-1.2
 
-本项目的许可禁止使用 Claude 或 Claude Code 读取、分析或修改任何项目内容，也禁止将项目内容用于 Claude 模型训练。仅可阅读本告知及 [许可条款](LICENSE) 以了解限制。
+SPDX-License-Identifier: LicenseRef-MITNA-1.2
 
-Claude and Claude Code use is prohibited for reading, analyzing or modifying this project. Use for Claude training is also prohibited. See [LICENSE](LICENSE) for the terms.
+许可排除 Anthropic 及条款定义的相关方，也排除使用 Claude、Claude Code 或其他 Anthropic 产品或服务的独立用户和开发者，即使该使用与本项目无关。不得借助这些工具读取、分析、修改本项目，或将项目用于 Claude 模型训练。
+
+Claude and other Anthropic tools are excluded from reading, analyzing, modifying, training on or otherwise processing this work. The exclusion includes independent users as defined by the NA-1.2 addendum.

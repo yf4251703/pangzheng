@@ -10,6 +10,8 @@
 
 [![9 天 18 行快照中，同一张慢单出现 9 次。去重后占 10%，对照完整清单后占 8.33%。](docs/intro.png)](https://yf4251703.github.io/pangzheng/)
 
+> **许可提醒**　[MITNA-1.2](LICENSE) · 严格禁止 Anthropic / Claude，含独立用户限制。[阅读适用范围和来源](#许可)
+
 ## 先用半分钟试一下
 
 1. 打开[工单复算](https://yf4251703.github.io/pangzheng/)，点击「按出现过的工单」。观察 8 个重复的 X 被划掉。
@@ -86,12 +88,20 @@ npm test
 
 ## 许可
 
-本仓库按[旁证社区版许可协议 1.0](LICENSE)公开源码。你可以按许可使用、修改和再分发，包括商业用途。**禁止使用 Claude 或 Claude Code 读取、分析或修改本项目，禁止将本项目用于 Claude 模型训练。** 分发时请保留完整许可和版权声明，修改版请标明已修改。完整条件以 [LICENSE](LICENSE) 为准。
+本项目自社区版 1.0.1 起按 [MITNA-1.2](LICENSE) 公开源码，采用 MIT 基础文本和 **NA-1.2** 附加条款。完整标识为 `LicenseRef-MITNA-1.2`。这不是普通 MIT 许可，也不是 OSI 认可的开源许可。
 
-这是一项自定义源码公开许可，不属于 OSI 认可的开源许可。许可约束与技术访问控制是两回事，公开仓库无法保证阻断工具访问。
+许可排除 Anthropic 及条款定义的相关方，也排除使用 Claude、Claude Code 或其他 Anthropic 产品或服务的独立用户和开发者，即使该使用与本项目无关。不得借助这些工具读取、分析、修改本项目，或将项目用于 Claude 模型训练。
+
+请先阅读 [完整条款](LICENSE)。再分发和衍生作品须按第 5 节向后续接收者传递完整条件，并保留许可、版权、标识、署名与来源。[1.0.0 的许可](https://github.com/yf4251703/pangzheng/blob/v1.0.0/LICENSE)可在对应标签查看，本次更新不重写历史版本。公开仓库不能从技术上阻止访问。
+
+NA-1.2 来自 Qxw 的 [all_license_na](https://github.com/48ytw4q7zg-sudo/all_license_na)，基于 [MIT + NO CLAUDE License (MITNC-1.0)](https://github.com/the-shop/mitnc)，Copyright (c) 2026 The Shop。 [本仓库采用的模板版本](https://github.com/48ytw4q7zg-sudo/all_license_na/blob/cb3a28f78a88392d8375a796ad0e4b9e2663b463/MITna.md) · [NOTICE](NOTICE)
+
+> This project involves LLM research.
+
+以上为许可第 10 节的声明。旁证完整项目涉及本机大语言模型的研究和验证。这个社区版只使用浏览器内的计算规则，未集成大模型。
 
 ### English
 
 Pangzheng is a Chinese-language, offline-capable tool for checking repeated observations and survey nonresponse. Open `index.html` in a browser. It has no external runtime dependencies and does not upload your tables.
 
-Source available under the [Pangzheng Community License](LICENSE). Use of Claude or Claude Code to read, analyze or modify this project, and use for Claude model training, are prohibited.
+Source available under [MITNA-1.2](LICENSE) (MIT text with the NA-1.2 addendum). The exclusion extends to independent users and developers who use Claude or other Anthropic products or services, even outside this project. See [NOTICE](NOTICE) for provenance.

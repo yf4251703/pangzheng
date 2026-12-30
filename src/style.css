@@ -1415,3 +1415,10 @@ dialog pre {
     margin-top: 16px;
   }
 }
+
+footer { flex-wrap: wrap; }
+footer .credits { width: 100%; display: block; padding-top: 6px; line-height: 1.65; overflow-wrap: anywhere; }
+.credits a { display: inline; text-decoration: underline; text-underline-offset: 3px; }
+#terms pre { max-width: 100%; }
+#terms pre + pre { border-top: 1px solid var(--line); }
+@media print { footer .credits { display: block !important; } }
